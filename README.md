@@ -67,6 +67,29 @@ layout (`width: 100%`), otherwise it keeps the size it had when the show started
 
 All except the getters and `waitStop` return the show, so calls chain.
 
+### Events
+
+A show is an `EventTarget`. It fires `explode` each time a launched object explodes (a rocket, chicken, jug, cow or
+your own), so a page can react to it, such as checking what the blast hit:
+
+```js
+show.addEventListener('explode', (e) => {
+  const { x, y, type, burst } = e.detail
+  console.log(`${type} exploded at ${x}, ${y} in a ${burst}`)
+})
+```
+
+| `e.detail`   | What it is                                                                       |
+| ------------ | -------------------------------------------------------------------------------- |
+| `x`, `y`     | Where it exploded, CSS px from the canvas's top left                             |
+| `type`       | The name it is registered under (`'rocket'`, `'jug'`...), `undefined` if none   |
+| `burst`      | The style of its burst (`'peony'`, `'fireball'`...), even when the cap trimmed it |
+| `hue`        | Its firework hue                                                                 |
+| `step`       | The show's step count (1/60 s each); a seeded show repeats it at any frame rate  |
+| `projectile` | The object itself                                                                |
+
+A listener that throws is reported by the browser; the show and the other listeners carry on.
+
 ### Options
 
 Units are per 1/60 s step, as fireworks-js's are per frame. The show runs in fixed steps, so it looks the same at any

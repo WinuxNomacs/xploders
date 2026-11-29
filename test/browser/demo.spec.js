@@ -47,6 +47,25 @@ for (const [button, type] of [
   })
 }
 
+test('an explode listener that throws is reported, and the show and other listeners carry on', async ({ page }) => {
+  const errors = collectErrors(page)
+  await page.goto('/demo/')
+  await page.evaluate(() => {
+    window.show.updateOptions({ intensity: 0 }).clear()
+    window.heard = []
+    window.show.addEventListener('explode', () => {
+      throw new Error('listener failed')
+    })
+    window.show.addEventListener('explode', (e) => window.heard.push(e.detail.type))
+    window.show.launch('jug').launch(2)
+  })
+  await expect.poll(() => page.evaluate(() => window.heard.length), { timeout: 15000 }).toBe(3)
+  expect(await page.evaluate(() => window.heard.sort())).toEqual(['jug', 'rocket', 'rocket'])
+  expect(await page.evaluate(() => window.show.isRunning || window.show.engine.empty)).toBe(true)
+  expect(errors.filter((e) => e.includes('listener failed'))).toHaveLength(3)
+  expect(errors.filter((e) => !e.includes('listener failed'))).toEqual([])
+})
+
 test('turning Auto off lets the sky burn out and stops the loop; Clear empties it', async ({ page }) => {
   await page.goto('/demo/')
   await expect.poll(() => count(page, 'particles'), { timeout: 5000 }).toBeGreaterThan(0)

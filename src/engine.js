@@ -99,6 +99,12 @@ export class Engine {
     this.frameId = null
     /** @type {(() => void) | null} called after a step that leaves the sky empty */
     this.onEmpty = null
+    /** @type {((p: import('./projectile.js').Projectile, burst: import('./options.js').BurstStyle | undefined) => void) | null} called after each explosion (set by Xploders) */
+    this.onExplode = null
+    /** steps run since the show was made */
+    this.stepCount = 0
+    /** @type {import('./options.js').BurstStyle | undefined} the style of the last burst made */
+    this.lastBurst = undefined
     this.tick = this.tick.bind(this)
   }
 
@@ -197,6 +203,7 @@ export class Engine {
 
   /** One fixed 1/60 s step of the whole show. */
   step() {
+    this.stepCount++
     const o = this.options
     if (this.pointer?.active && o.mouse.click && this.projectiles.length < o.mouse.max) {
       const Cls = this.resolve(o.mouse.projectile)
@@ -224,7 +231,9 @@ export class Engine {
         p.update()
         if (p.shouldExplode()) {
           p.exploded = true
+          this.lastBurst = undefined
           p.explode(this)
+          this.onExplode?.(p, this.lastBurst)
         } else {
           this.projectiles.push(p)
         }
@@ -322,6 +331,7 @@ export class Engine {
     const o = this.options
     const choice = style ?? (Array.isArray(o.burst) ? this.random.pick(o.burst) : o.burst)
     const make = bursts[choice] ?? bursts.peony
+    this.lastBurst = bursts[choice] ? choice : 'peony'
     const count = Math.min(Math.floor(o.particles), this.capacity())
     if (count <= 0) return
     // A burst may add a few non-particle pieces (a fireball's glow): trim to fit.

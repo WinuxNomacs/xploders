@@ -49,12 +49,35 @@ export {
  * @typedef {import('./projectiles/cow.js').CowOptions} CowOptions
  */
 
+/**
+ * What an `explode` event tells: where, when and what exploded.
+ * @typedef {object} ExplodeDetail
+ * @property {number} x CSS px from the canvas's left
+ * @property {number} y CSS px from the canvas's top
+ * @property {string | undefined} type the name it is registered under (`'rocket'`, `'jug'`...), undefined if none
+ * @property {import('./projectile.js').Projectile} projectile the object that exploded
+ * @property {BurstStyle | undefined} burst the style of its burst, undefined if it made none
+ * @property {number} hue its firework hue
+ * @property {number} step the show's step count (1/60 s each) when it exploded
+ */
+
+/** @typedef {CustomEvent<ExplodeDetail>} ExplodeEvent */
+
 /** @type {Map<string, ProjectileClass>} */
 const registry = new Map()
 registry.set('rocket', Rocket)
 registry.set('chicken', Chicken)
 registry.set('jug', Jug)
 registry.set('cow', Cow)
+
+/**
+ * The name a projectile's class is registered under.
+ * @param {import('./projectile.js').Projectile} p
+ */
+function typeName(p) {
+  for (const [name, cls] of registry) if (cls === p.constructor) return name
+  return undefined
+}
 
 /** @param {Element} el @returns {el is HTMLCanvasElement} */
 const isCanvas = (el) => typeof (/** @type {any} */ (el).getContext) === 'function'
@@ -68,8 +91,11 @@ const isCanvas = (el) => typeof (/** @type {any} */ (el).getContext) === 'functi
  * show.start()              // auto-launches at `intensity`
  * show.launch('chicken')    // and a chicken
  * show.launch('jug')        // and a Jug-o-BOOM
+ * show.addEventListener('explode', (e) => console.log(e.detail.type, e.detail.x, e.detail.y))
+ *
+ * Events: `explode` (an {@link ExplodeEvent}) after each launched object explodes.
  */
-export class Xploders {
+export class Xploders extends EventTarget {
   /**
    * @param {Element} target a canvas, or a container to create a canvas in
    * @param {XplodersOptions} [options]
@@ -77,6 +103,7 @@ export class Xploders {
    *   for tests: stand-ins for requestAnimationFrame, the clock, canvas creation and matchMedia
    */
   constructor(target, options = {}, env) {
+    super()
     /** @type {Options} */
     this.options = deepMerge(defaultOptions(), options)
     /** @type {Element} the element whose size the canvas follows */
@@ -94,6 +121,11 @@ export class Xploders {
     this.engine = new Engine(this.canvas, this.options, this.random, env)
     this.engine.defaultProjectile = registry.get('rocket')
     this.engine.resolve = (name) => registry.get(name)
+    this.engine.onExplode = (p, burst) => {
+      /** @type {ExplodeDetail} */
+      const detail = { x: p.x, y: p.y, type: typeName(p), projectile: p, burst, hue: p.hue, step: this.engine.stepCount }
+      this.dispatchEvent(new CustomEvent('explode', { detail }))
+    }
     this.pointer = new Pointer(this.canvas, this.options, () => this.engine, () => this.pressed())
     this.engine.pointer = this.pointer
     const matchMedia = env?.matchMedia ?? globalThis.matchMedia
