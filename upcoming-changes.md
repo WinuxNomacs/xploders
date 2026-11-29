@@ -3,9 +3,16 @@
 ## Phases (current and upcoming)
 
 - **Up next:** nothing planned; new requests go in `new.md`
-- **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
+- **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known; a link
+  to the App Store from the demo once the game is released (from `new.md`, 2026-11-29)
 
 ## Done
+
+- **The explode event and the battle page** (2026-11-29): `Xploders` is an `EventTarget` firing `explode` (where,
+  when, what) after each explosion (`src/index.js`, `src/engine.js`; `test/events.test.js`, a browser test for a
+  throwing listener); `engine.burst` takes a particle count. The demo site's battle page uses them; it is built in a
+  private repo, and `build:site` copies its build in with the demo's Battle link (`scripts/build-site.js`; a browser
+  test on the built site). By the user's decision its source stays out of this repo (the rule in `CLAUDE.md`).
 
 - **The 64-bit cow** (2026-11-24, branch `phase-14/cow64`): 72x48 art (kicking and excited frames), a rounded,
   shaded MOO! bubble at 69x36 and 27x21 T-bones with a fat rim and grill marks (`src/art/cow64.js`), shiny milk

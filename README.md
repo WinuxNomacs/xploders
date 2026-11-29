@@ -354,6 +354,11 @@ second is the figure that counts.
 
 ### Demo site
 
+The site also has a battle page, the library's weapons against aliens from a game it grew into. It is built in a
+private repository; `npm run build:site` copies its build in (from `$BATTLE_DIR`) and links it from the demo, and
+`npm run publish:site` refuses to publish without it.
+
+
 ```sh
 npm run publish:site        # builds site/ and commits it to the gh-pages branch (does not push)
 git push origin gh-pages    # publishes it to https://winuxnomacs.com/xploders/

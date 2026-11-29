@@ -13,7 +13,9 @@ JavaScript ES modules with JSDoc types; `.d.ts` generated from the JSDoc.
   sprites really draw in unit tests (without it a sprite threw on its first draw and the engine quietly removed it).
 - `npm run test:browser`: Playwright against the demo on port 8123 (it starts and stops its own server). Uses
   `dist/`, so build first.
-- `npm run build:site`: build, then the demo site in `site/` (git-ignored), loading `dist/xploders.mjs`.
+- `npm run build:site`: build, then the demo site in `site/` (git-ignored), loading `dist/xploders.mjs`. The battle
+  page comes prebuilt from a private repo (`$BATTLE_DIR`, by default `../xploders-game/web/battle/dist`); the site
+  build copies it in and adds the demo's Battle link, or warns and leaves it out. `publish:site` refuses without it.
 - `npm run publish:site`: builds the site and commits it to the `gh-pages` branch through a temporary worktree.
   Never pushes; pushing `gh-pages` publishes the site (GitHub Pages deploys from that branch).
 - `npm run build`: esbuild writes `dist/xploders.mjs` (ESM) and `dist/xploders.min.js` (IIFE, global `Xploders`),
@@ -49,6 +51,10 @@ JavaScript ES modules with JSDoc types; `.d.ts` generated from the JSDoc.
 - Source stays plain JS that runs in the browser unbuilt; types come from JSDoc and must pass `tsc --noEmit`
   (strict, checkJs).
 - Art: only original or properly licensed assets. No sprites ripped from games.
+- The battle page's source stays out of this public repo: nothing here or on the site may make it easy to build the
+  game it shows (its rules, numbers, behaviours, art pipeline or tools). This repo has only the link and the step
+  that copies the private build in; keep game details out of code, comments and docs here, `upcoming-changes.md`
+  included.
 - Publishing is `npm publish` by the maintainer. No CI workflows: pushing `main` runs nothing; pushing `gh-pages`
   updates the demo site once Pages is set to deploy from it.
 - Roadmap and decisions: `upcoming-changes.md`.

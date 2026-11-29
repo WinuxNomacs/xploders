@@ -362,6 +362,30 @@ test('the built site runs from a static host without errors', async ({ page }) =
   expect(errors).toEqual([])
 })
 
+test('the built site has the battle page from its private build, linked from the demo', async ({ page }) => {
+  const { readFile } = await import('node:fs/promises')
+  const { existsSync } = await import('node:fs')
+  test.skip(!existsSync('site/battle.min.js'), 'no battle page build (it comes from a private repo)')
+  const types = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript' }
+  await page.route('http://site.test/**', async (route) => {
+    const path = new URL(route.request().url()).pathname.replace(/\/$/, '/index.html')
+    try {
+      await route.fulfill({ body: await readFile(`site${path}`), contentType: types[path.split('.').pop()] ?? 'application/octet-stream' })
+    } catch {
+      await route.fulfill({ status: 404, body: 'not found' })
+    }
+  })
+  const errors = collectErrors(page)
+  await page.goto('http://site.test/')
+  await page.getByRole('link', { name: 'Battle' }).click()
+  await expect(page).toHaveURL(/battle\.html$/)
+  await expect(page.locator('#town')).toBeVisible()
+  await page.waitForTimeout(1500)
+  expect(errors).toEqual([])
+  await page.getByRole('link', { name: 'Back to the demo' }).click()
+  await expect(page).toHaveURL('http://site.test/')
+})
+
 test('the bench page on the built site runs every scene and reports it', async ({ page }) => {
   const { readFile } = await import('node:fs/promises')
   const types = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript' }

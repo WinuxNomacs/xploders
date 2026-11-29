@@ -2,13 +2,16 @@
 // worktree so the current checkout is untouched. Never pushes: push with
 //   git push origin gh-pages
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const git = (args, opts = {}) => execFileSync('git', args, { encoding: 'utf8', ...opts }).trim()
 
 execFileSync(process.execPath, ['scripts/build-site.js'], { stdio: 'inherit' })
+if (!existsSync('site/battle.html')) {
+  throw new Error('publish-site: the site has no battle page (build it in its private repo, or set BATTLE_DIR); not publishing a site without it')
+}
 
 const source = git(['rev-parse', '--short', 'HEAD'])
 const dirty = git(['status', '--porcelain']) !== ''
