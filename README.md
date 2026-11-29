@@ -82,8 +82,8 @@ show.addEventListener('explode', (e) => {
 | `e.detail`   | What it is                                                                       |
 | ------------ | -------------------------------------------------------------------------------- |
 | `x`, `y`     | Where it exploded, CSS px from the canvas's top left                             |
-| `type`       | The name it is registered under (`'rocket'`, `'jug'`...), `undefined` if none   |
-| `burst`      | The style of its burst (`'peony'`, `'fireball'`...), even when the cap trimmed it |
+| `type`       | The name it is registered under (`'rocket'`, `'jug'`...), `undefined` if none    |
+| `burst`      | The style of its burst (`'peony'`, `'fireball'`...), even if the cap trimmed it  |
 | `hue`        | Its firework hue                                                                 |
 | `step`       | The show's step count (1/60 s each); a seeded show repeats it at any frame rate  |
 | `projectile` | The object itself                                                                |
