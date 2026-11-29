@@ -231,3 +231,6 @@ blob-report/
 
 # Built demo site (published to the gh-pages branch)
 site/
+
+# New requests (personal, untracked)
+new.md
