@@ -178,6 +178,16 @@ describe('bursts', () => {
     }
   })
 
+  it('a burst makes the `particles` option\'s count, or as many as asked for, within the cap', () => {
+    const { engine } = makeShow({ particles: 30, maxParticles: 50 })
+    engine.burst(100, 100, 200, 'peony')
+    expect(engine.particles).toHaveLength(30)
+    engine.burst(100, 100, 200, 'peony', 0.25, 6)
+    expect(engine.particles).toHaveLength(36)
+    engine.burst(100, 100, 200, 'peony', 1, 40)
+    expect(engine.particles).toHaveLength(50)
+  })
+
   it('a ring stays a circle as it drifts and fades', () => {
     const ps = bursts.ring(context(36))
     for (let i = 0; i < 20; i++) for (const p of ps) p.update()

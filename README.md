@@ -307,7 +307,8 @@ side; an image that hasn't loaded yet is skipped.
 ### Custom projectiles
 
 Extend `Projectile`, override `draw(ctx)`, and optionally `update()` (one call per step; move with `moveTo(x, y)`),
-`shouldExplode()` and `explode(engine)`. Set `this.burst` to pick its burst style, and `this.layer = 'sprite'` to
+`shouldExplode()` and `explode(engine)` (where `engine.burst(x, y, hue, style?, size?, particles?)` makes a burst, by
+default as big as a rocket's with the `particles` option's count). Set `this.burst` to pick its burst style, and `this.layer = 'sprite'` to
 draw it crisp on top instead of with the fading firework trails (which would smear a moving picture). A projectile
 or particle that throws is removed and logged; the show keeps running. Then register it:
 
