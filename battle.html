@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>xploders battle</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: linear-gradient(#05060f 0%, #101a3a 70%, #1b2a55 100%);
+        color: #eee;
+        font: 14px system-ui, sans-serif;
+        overflow: hidden;
+      }
+      #town,
+      #sky {
+        position: fixed;
+        inset: 0;
+      }
+      #town {
+        width: 100%;
+        height: 100%;
+      }
+      #sky {
+        touch-action: none;
+      }
+      .controls {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        right: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      button,
+      select,
+      a.button {
+        font: inherit;
+        padding: 6px 12px;
+        border: 1px solid #444;
+        border-radius: 6px;
+        background: #151826;
+        color: inherit;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      button:hover,
+      a.button:hover {
+        background: #22263a;
+      }
+      button[aria-pressed='true'] {
+        border-color: #9ecbff;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 8px;
+        background: #151826cc;
+        border-radius: 6px;
+      }
+      .weapons {
+        display: flex;
+        gap: 4px;
+      }
+      .howto {
+        max-width: min(420px, 100%);
+        background: #151826e6;
+        border: 1px solid #333;
+        border-radius: 8px;
+        padding: 8px 12px;
+      }
+      .howto summary {
+        cursor: pointer;
+      }
+      .howto a {
+        color: #9ecbff;
+      }
+      @media (max-width: 600px) {
+        .controls {
+          top: 8px;
+          left: 8px;
+          right: 8px;
+          gap: 4px;
+          font-size: 13px;
+        }
+        button,
+        select,
+        a.button {
+          padding: 4px 8px;
+        }
+        label {
+          padding: 2px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="town" aria-hidden="true"></canvas>
+    <div id="sky" role="img" aria-label="Aliens attacking a town; click or tap to fire the chosen weapon at them"></div>
+    <div class="controls">
+      <a class="button" href="./">Back to the demo</a>
+      <label
+        >Scene
+        <select id="scene"></select>
+      </label>
+      <span class="weapons" role="group" aria-label="Weapon">
+        <button id="w-rocket" type="button">Rocket</button>
+        <button id="w-jug" type="button">Jug-o-BOOM</button>
+        <button id="w-chicken" type="button">Chicken</button>
+        <button id="w-cow" type="button">Cow</button>
+      </span>
+      <button id="pause" type="button" aria-pressed="false">Pause</button>
+      <label>Drops <input id="rate" type="range" min="0" max="10" value="4" /></label>
+      <label
+        >Alien level
+        <select id="level">
+          <option value="mix">Mix</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </select>
+      </label>
+      <details class="howto">
+        <summary>About</summary>
+        <p>Pick a scene, then click or tap the sky to fire the chosen weapon there. Each scene picks the weapon that answers
+          its alien: the Jug-o-BOOM goes through a tank's armour and reaches a bomber, the cow's steaks home in on fast
+          flyers, the chicken's eggs pop a support's bubbles, and a rocket frees an abductor's captive. Weapons take a
+          moment to arrive, so lead your target. Hit a chute and the alien drops.</p>
+        <p>
+          The aliens, people and town come from xploders-game, the iOS game this library grew into, where the
+          fireworks, Jug-o-BOOM, chicken and cow are weapons against an alien invasion. Their art is all rights
+          reserved. Library: <a href="https://github.com/WinuxNomacs/xploders#readme">README on GitHub</a>.
+        </p>
+      </details>
+    </div>
+    <script type="module" src="./battle.js"></script>
+  </body>
+</html>

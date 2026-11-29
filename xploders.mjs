@@ -1184,6 +1184,9 @@ var _Engine = class _Engine {
     this.drewDebug = false;
     this.frameId = null;
     this.onEmpty = null;
+    this.onExplode = null;
+    this.stepCount = 0;
+    this.lastBurst = void 0;
     this.tick = this.tick.bind(this);
   }
   /**
@@ -1275,6 +1278,7 @@ var _Engine = class _Engine {
   }
   /** One fixed 1/60 s step of the whole show. */
   step() {
+    this.stepCount++;
     const o = this.options;
     if (this.pointer?.active && o.mouse.click && this.projectiles.length < o.mouse.max) {
       const Cls = this.resolve(o.mouse.projectile);
@@ -1300,7 +1304,9 @@ var _Engine = class _Engine {
         p.update();
         if (p.shouldExplode()) {
           p.exploded = true;
+          this.lastBurst = void 0;
           p.explode(this);
+          this.onExplode?.(p, this.lastBurst);
         } else {
           this.projectiles.push(p);
         }
@@ -1379,13 +1385,15 @@ var _Engine = class _Engine {
    * @param {number} hue
    * @param {import('./options.js').BurstStyle} [style] defaults to the `burst` option
    * @param {number} [size] how far it spreads, 1 by default
+   * @param {number} [particles] how many sparks, the `particles` option by default (a small burst wants fewer)
    */
-  burst(x, y, hue, style, size = 1) {
+  burst(x, y, hue, style, size = 1, particles = this.options.particles) {
     if (!Number.isFinite(x) || !Number.isFinite(y)) return;
     const o = this.options;
     const choice = style ?? (Array.isArray(o.burst) ? this.random.pick(o.burst) : o.burst);
     const make = bursts[choice] ?? bursts.peony;
-    const count = Math.min(Math.floor(o.particles), this.capacity());
+    this.lastBurst = bursts[choice] ? choice : "peony";
+    const count = Math.min(Math.floor(particles), this.capacity());
     if (count <= 0) return;
     this.particles.push(...make({ x, y, hue, count, options: o, random: this.random, calm: this.calm, size }).slice(0, this.capacity()));
   }
@@ -3405,9 +3413,14 @@ registry.set("rocket", Rocket);
 registry.set("chicken", Chicken);
 registry.set("jug", Jug);
 registry.set("cow", Cow);
+function typeName(p) {
+  for (const [name, cls] of registry) if (cls === p.constructor) return name;
+  return void 0;
+}
+__name(typeName, "typeName");
 var isCanvas = /* @__PURE__ */ __name((el) => typeof /** @type {any} */
 el.getContext === "function", "isCanvas");
-var _Xploders = class _Xploders {
+var _Xploders = class _Xploders extends EventTarget {
   /**
    * @param {Element} target a canvas, or a container to create a canvas in
    * @param {XplodersOptions} [options]
@@ -3415,6 +3428,7 @@ var _Xploders = class _Xploders {
    *   for tests: stand-ins for requestAnimationFrame, the clock, canvas creation and matchMedia
    */
   constructor(target, options = {}, env) {
+    super();
     this.options = deepMerge(defaultOptions(), options);
     this.container = target;
     this.ownsCanvas = !isCanvas(target);
@@ -3429,6 +3443,10 @@ var _Xploders = class _Xploders {
     this.engine = new Engine(this.canvas, this.options, this.random, env);
     this.engine.defaultProjectile = registry.get("rocket");
     this.engine.resolve = (name) => registry.get(name);
+    this.engine.onExplode = (p, burst) => {
+      const detail = { x: p.x, y: p.y, type: typeName(p), projectile: p, burst, hue: p.hue, step: this.engine.stepCount };
+      this.dispatchEvent(new CustomEvent("explode", { detail }));
+    };
     this.pointer = new Pointer(this.canvas, this.options, () => this.engine, () => this.pressed());
     this.engine.pointer = this.pointer;
     const matchMedia = env?.matchMedia ?? globalThis.matchMedia;
