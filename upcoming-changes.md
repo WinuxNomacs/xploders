@@ -3,8 +3,8 @@
 ## Phases (current and upcoming)
 
 - **Up next:** 1. **Release artwork on the demo site** (from `new.md`, 2026-12-08): decide with the user what of the
-  game's newer art to add (decided 2026-12-08: logo intro, icon, credit and App Store link on the demo page;
-  the battle page brought up to date and locked to its main scene), then build it. Details in "Release artwork" below.
+  game's newer art to add (decided 2026-12-08: the battle page becomes the landing page, brought up to date with
+  the logo intro and a link bar; the library demo moves to `/demo/`), then build it. Details in "Release artwork" below.
 - **Then:** 2. **xploders.net** (from `new.md`, 2026-12-08): the domain serves the demo site, so going there opens
   the demo. Set up later, when the user is ready. Details in "xploders.net" below.
 - **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
@@ -174,32 +174,40 @@ help me decide what to add to the demo."
 - **Where each change lands:** changes to the demo page are made here. Changes to the battle page are made in the
   private repo; here, the only step is rebuilding the site. By the rule in `CLAUDE.md`, the game's details stay out
   of this file.
-- **Decisions (user, 2026-12-08):** all of these:
-  - **Demo page (here):** the company logo intro when the demo opens (its pixels fly in and the X bursts as an
-    xploders firework; a tap skips it), the app icon as the site's icon, a credit line, and the App Store link,
-    which ships with this phase (taken from Later).
-  - **Battle page (private repo):** brought up to date with the game, and the published page locked to its main
-    scene (narrowed by the user, 2026-12-08). Planned and built in the private repo; here, the only step is
-    rebuilding the site once it lands.
-- **Proposed phases:** 1a. the demo page's pieces (here); 1b. the battle page's (private repo, its phase 70); 1c. rebuild and
-  check the site with both.
-- **Still open:** what the App Store link shows until the game is out (left out, or a "coming soon" note), and the
-  logo intro's details (on every visit or only the first; skipped under reduced motion).
+- **Decisions (user, 2026-12-08), as revised in the same session:**
+  - **The battle page is the site's landing page.** The library's purpose on the site is the battle page; the
+    library demo stays as a secondary page.
+  - **The battle page gets the release pieces** (private repo, its phase 70): brought up to date with the game,
+    locked to its main scene, the company logo intro (it plays on the landing page), and a bar along the bottom,
+    always visible, with a "Coming soon to the App Store" badge (the real link at release), the user's developer
+    page and the company site. The play area sits above the bar so controls and links never collide.
+  - **The library demo page keeps its controls** and gets no bar or intro.
+- **Here (1a), proposed:** `build:site` makes the battle page the site's `index.html` and moves the library demo to
+  `/demo/` (its page, script, bench page and `xploders.mjs`); `battle.html` stays as a redirect to `./` so old
+  links work; the battle page's link back to the library demo points to `./demo/` (a placeholder the build rewrites
+  or a path agreed with the private repo); the app icon as the site's icon if the private build ships one. The
+  README's site links updated. `publish:site` still refuses without the battle build.
+- **Proposed phases:** 1a. the site layout (here); 1b. the battle page (private repo, its phase 70); 1c. rebuild
+  and check the site with both.
+- **Still open:** the logo intro's details (every visit or once a visit; skipped under reduced motion), decided
+  in the private repo.
 
 ## xploders.net (then)
 
 Request (`new.md`, 2026-12-08): "I've purchase xploders.net for the game's main domain for use and setup later.
 Idea is that going to that domain will take the user directly to our demo page."
 
-- **Builds on:** `publish:site`, which commits the site to `gh-pages`; GitHub Pages serves it. The demo is the
-  site's root page, and its links are relative, so it works at a domain root.
+- **Builds on:** `publish:site`, which commits the site to `gh-pages`; GitHub Pages serves it, today at
+  `https://winuxnomacs.com/xploders/` (the user's own domain, inherited from their user site). After phase 1 the
+  site's root page is the battle page, and its links are relative, so it works at a domain root.
 - **Proposed:** a GitHub Pages custom domain. `build:site` writes a `CNAME` file containing the domain; the user
   sets the domain in the repo's Pages settings, adds the DNS records at the registrar (the values are taken from
-  GitHub's Pages docs when this is built), then turns on Enforce HTTPS. The old github.io address redirects to it.
+  GitHub's Pages docs when this is built), then turns on Enforce HTTPS. Whether the old
+  `winuxnomacs.com/xploders/` address redirects to the new domain is to be checked in GitHub's docs, and the README's
+  links move to `xploders.net`.
 - **Decided (user, 2026-12-08):** the main address is `xploders.net`, with an apex (`@`) record; `www.xploders.net`
   is a CNAME that redirects to it (GitHub Pages redirects `www` to the apex when the custom domain is the apex).
-- **Still open:** whether the domain later serves more than the demo (a game page), which would change what sits at
-  its root.
+- **Decided (user, 2026-12-08):** `xploders.net` opens the battle page (phase 1 makes it the site's root).
 
 ## Demo: calmer default and click to fire (done)
 
