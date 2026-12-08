@@ -4,7 +4,7 @@
 
 - **Up next:** 1. **Release artwork on the demo site** (from `new.md`, 2026-12-08): decide with the user what of the
   game's newer art to add (decided 2026-12-08: logo intro, icon, credit and App Store link on the demo page;
-  newer scenes and foes on the battle page), then build it. Details in "Release artwork" below.
+  the battle page brought up to date and locked to its main scene), then build it. Details in "Release artwork" below.
 - **Then:** 2. **xploders.net** (from `new.md`, 2026-12-08): the domain serves the demo site, so going there opens
   the demo. Set up later, when the user is ready. Details in "xploders.net" below.
 - **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
@@ -178,8 +178,9 @@ help me decide what to add to the demo."
   - **Demo page (here):** the company logo intro when the demo opens (its pixels fly in and the X bursts as an
     xploders firework; a tap skips it), the app icon as the site's icon, a credit line, and the App Store link,
     which ships with this phase (taken from Later).
-  - **Battle page (private repo):** newer scenes and newer foes from the game. These are planned and built in the
-    private repo; here, the only step is rebuilding the site once they land.
+  - **Battle page (private repo):** brought up to date with the game, and the published page locked to its main
+    scene (narrowed by the user, 2026-12-08). Planned and built in the private repo; here, the only step is
+    rebuilding the site once it lands.
 - **Proposed phases:** 1a. the demo page's pieces (here); 1b. the battle page's (private repo, its phase 70); 1c. rebuild and
   check the site with both.
 - **Still open:** what the App Store link shows until the game is out (left out, or a "coming soon" note), and the
