@@ -11,6 +11,26 @@ function collectErrors(page) {
 
 const count = (page, what) => page.evaluate((w) => window.show.engine[w].length, what)
 
+/**
+ * Serves `root` (by default the built site) at http://site.test/ as a static host would: a path ending in / gets
+ * its index.html, a missing file a 404.
+ * @param {import('@playwright/test').Page} page
+ */
+async function serveSite(page, root = 'site') {
+  const { readFile } = await import('node:fs/promises')
+  const types = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript' }
+  await page.route('http://site.test/**', async (route) => {
+    const path = new URL(route.request().url()).pathname.replace(/\/$/, '/index.html')
+    try {
+      await route.fulfill({ body: await readFile(`${root}${path}`), contentType: types[path.split('.').pop()] ?? 'application/octet-stream' })
+    } catch {
+      await route.fulfill({ status: 404, body: 'not found' })
+    }
+  })
+}
+
+const hasBattle = async () => (await import('node:fs')).existsSync('site/battle.min.js')
+
 test('the demo creates a canvas filling its container and auto-launches without errors', async ({ page }) => {
   const errors = collectErrors(page)
   await page.goto('/demo/')
@@ -342,63 +362,66 @@ test('a visitor asking for reduced motion gets a calm demo, and it follows the s
   await expect.poll(() => page.evaluate(() => window.show.calm)).toBe(false)
 })
 
-test('the built site runs from a static host without errors', async ({ page }) => {
-  const { readFile } = await import('node:fs/promises')
-  const types = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript' }
-  await page.route('http://site.test/**', async (route) => {
-    const path = new URL(route.request().url()).pathname.replace(/\/$/, '/index.html')
-    try {
-      const body = await readFile(`site${path}`)
-      await route.fulfill({ body, contentType: types[path.split('.').pop()] ?? 'application/octet-stream' })
-    } catch {
-      await route.fulfill({ status: 404, body: 'not found' })
-    }
-  })
+test('the library demo on the built site runs from a static host without errors', async ({ page }) => {
+  await serveSite(page)
   const errors = collectErrors(page)
-  await page.goto('http://site.test/')
+  await page.goto('http://site.test/demo/')
   await expect.poll(() => count(page, 'particles'), { timeout: 5000 }).toBeGreaterThan(0)
   await page.getByText('How to use').click()
   await expect(page.getByRole('link', { name: 'README on GitHub' })).toBeVisible()
   expect(errors).toEqual([])
 })
 
-test('the built site has the battle page from its private build, linked from the demo', async ({ page }) => {
-  const { readFile } = await import('node:fs/promises')
-  const { existsSync } = await import('node:fs')
-  test.skip(!existsSync('site/battle.min.js'), 'no battle page build (it comes from a private repo)')
-  const types = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript' }
-  await page.route('http://site.test/**', async (route) => {
-    const path = new URL(route.request().url()).pathname.replace(/\/$/, '/index.html')
-    try {
-      await route.fulfill({ body: await readFile(`site${path}`), contentType: types[path.split('.').pop()] ?? 'application/octet-stream' })
-    } catch {
-      await route.fulfill({ status: 404, body: 'not found' })
-    }
-  })
+test('the built site opens on the battle page, which links to the library demo and back', async ({ page }) => {
+  test.skip(!(await hasBattle()), 'no battle page build (it comes from a private repo)')
+  await serveSite(page)
   const errors = collectErrors(page)
   await page.goto('http://site.test/')
-  await page.getByRole('link', { name: 'Battle' }).click()
-  await expect(page).toHaveURL(/battle\.html$/)
   await expect(page.locator('#town')).toBeVisible()
   await page.waitForTimeout(1500)
   expect(errors).toEqual([])
-  await page.getByRole('link', { name: 'Back to the demo' }).click()
+  await page.getByRole('link', { name: 'Library demo' }).click()
+  await expect(page).toHaveURL('http://site.test/demo/')
+  await page.waitForFunction(() => window.show)
+  await expect.poll(() => count(page, 'particles'), { timeout: 5000 }).toBeGreaterThan(0)
+  await page.getByRole('link', { name: 'Battle' }).click()
   await expect(page).toHaveURL('http://site.test/')
+  await expect(page.locator('#town')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test("the battle page's old address sends visitors to the site's root, keeping the query", async ({ page }) => {
+  test.skip(!(await hasBattle()), 'no battle page build (it comes from a private repo)')
+  await serveSite(page)
+  await page.goto('http://site.test/battle.html?test')
+  await expect(page).toHaveURL('http://site.test/?test')
+  await expect(page.locator('#town')).toBeVisible()
+})
+
+test('without the battle build, the site root sends visitors to the library demo', async ({ page }) => {
+  const { execFileSync } = await import('node:child_process')
+  const { mkdtempSync, rmSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+  const dir = mkdtempSync(join(tmpdir(), 'xploders-no-battle-'))
+  try {
+    const env = { ...process.env, BATTLE_DIR: join(dir, 'none'), SITE_DIR: join(dir, 'site') }
+    execFileSync(process.execPath, ['scripts/build-site.js', '--site-only'], { env, stdio: 'pipe' })
+    await serveSite(page, join(dir, 'site'))
+    await page.goto('http://site.test/')
+    await expect(page).toHaveURL('http://site.test/demo/')
+    await page.waitForFunction(() => window.show)
+    await expect.poll(() => count(page, 'particles'), { timeout: 5000 }).toBeGreaterThan(0)
+    await expect(page.getByRole('link', { name: 'Battle' })).toHaveCount(0)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })
 
 test('the bench page on the built site runs every scene and reports it', async ({ page }) => {
-  const { readFile } = await import('node:fs/promises')
-  const types = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript' }
-  await page.route('http://site.test/**', async (route) => {
-    const path = new URL(route.request().url()).pathname
-    try {
-      await route.fulfill({ body: await readFile(`site${path}`), contentType: types[path.split('.').pop()] ?? 'application/octet-stream' })
-    } catch {
-      await route.fulfill({ status: 404, body: 'not found' })
-    }
-  })
+  await serveSite(page)
   const errors = collectErrors(page)
-  await page.goto('http://site.test/bench.html?quick')
+  await page.goto('http://site.test/demo/bench.html?quick')
   await page.getByRole('button', { name: 'Run' }).click()
   await expect(page.locator('#status')).toHaveText('Done.', { timeout: 30000 })
   const scenes = await page.evaluate(() => window.benchScenes.length)

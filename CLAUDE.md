@@ -13,9 +13,11 @@ JavaScript ES modules with JSDoc types; `.d.ts` generated from the JSDoc.
   sprites really draw in unit tests (without it a sprite threw on its first draw and the engine quietly removed it).
 - `npm run test:browser`: Playwright against the demo on port 8123 (it starts and stops its own server). Uses
   `dist/`, so build first.
-- `npm run build:site`: build, then the demo site in `site/` (git-ignored), loading `dist/xploders.mjs`. The battle
-  page comes prebuilt from a private repo (`$BATTLE_DIR`, by default `../xploders-game/web/battle/dist`); the site
-  build copies it in and adds the demo's Battle link, or warns and leaves it out. `publish:site` refuses without it.
+- `npm run build:site`: build, then the site in `site/` (git-ignored). The battle page is its front page
+  (`site/index.html`), prebuilt in a private repo (`$BATTLE_DIR`, by default `../xploders-game/web/battle/dist`);
+  the library demo and bench pages are in `site/demo/`, loading `site/xploders.mjs` (which the battle bundle imports
+  too); `site/battle.html` redirects to the root. Without the battle build it warns and the root redirects to the
+  demo; `publish:site` refuses that. `SITE_DIR` builds elsewhere, `--site-only` skips the library build.
 - `npm run publish:site`: builds the site and commits it to the `gh-pages` branch through a temporary worktree.
   Never pushes; pushing `gh-pages` publishes the site (GitHub Pages deploys from that branch).
 - `npm run build`: esbuild writes `dist/xploders.mjs` (ESM) and `dist/xploders.min.js` (IIFE, global `Xploders`),
@@ -42,8 +44,8 @@ JavaScript ES modules with JSDoc types; `.d.ts` generated from the JSDoc.
   its formulas as the reference.
 - `src/pointer.js`: the fireworks-js `mouse` options (canvas listeners, pointer capture, CSS-box mapping). Reduced
   motion lives in `src/index.js` (`syncMotion`) and sets `engine.calm`.
-- `demo/`: the dev page; the browser tests drive it through `window.show`. `scripts/build-site.js` turns it into the
-  site by rewriting its `../src/index.js` import.
+- `demo/`: the dev page; the browser tests drive it through `window.show`. `scripts/build-site.js` puts it in the
+  site's `demo/`, rewriting its `../src/index.js` import, and links it with the battle page.
 
 ## Rules
 

@@ -4,7 +4,8 @@
 
 - **Up next:** 1. **Release artwork on the demo site** (from `new.md`, 2026-12-08): decide with the user what of the
   game's newer art to add (decided 2026-12-08: the battle page becomes the landing page, brought up to date with
-  the logo intro and a link bar; the library demo moves to `/demo/`), then build it. Details in "Release artwork" below.
+  the logo intro and a link bar; the library demo moves to `/demo/`), then build it. **1a built 2026-12-08**
+  (the site layout); 1b in the private repo, then 1c. Details in "Release artwork" below.
 - **Then:** 2. **xploders.net** (from `new.md`, 2026-12-08): the domain serves the demo site, so going there opens
   the demo. Set up later, when the user is ready, after the repo moves to another GitHub organization. Details in "xploders.net" below.
 - **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
@@ -182,11 +183,20 @@ help me decide what to add to the demo."
     always visible, with a "Coming soon to the App Store" badge (the real link at release), the user's developer
     page and the company site. The play area sits above the bar so controls and links never collide.
   - **The library demo page keeps its controls** and gets no bar or intro.
-- **Here (1a), proposed:** `build:site` makes the battle page the site's `index.html` and moves the library demo to
+- **Here (1a), built 2026-12-08 (branch `phase-1a/landing`):** `build:site` makes the battle page the site's `index.html` and moves the library demo to
   `/demo/` (its page, script, bench page and `xploders.mjs`); `battle.html` stays as a redirect to `./` so old
   links work; the battle page's link back to the library demo points to `./demo/` (a placeholder the build rewrites
   or a path agreed with the private repo); the app icon as the site's icon if the private build ships one. The
   README's site links updated. `publish:site` still refuses without the battle build.
+  - **As built** (`scripts/build-site.js`): the battle page's "Back to the demo" link (`href="./"`) is rewritten to
+    "Library demo" (`./demo/`), and the demo's Battle link points to `../`; each rewrite fails the build if its text
+    is not there exactly once, so a change in the private build shows. `xploders.mjs` stays at the root, since the
+    battle bundle imports `./xploders.mjs`; the demo loads `../xploders.mjs`. Redirects keep the query and hash.
+    Without the battle build the root redirects to `./demo/`. `SITE_DIR` and `--site-only` let a test build a
+    scratch site. The site's icon waits for 1b (the private build ships none yet).
+  - **Tests** (`test/browser/demo.spec.js`, one `serveSite` helper): the library demo at `/demo/`, the battle page
+    at the root linking to the demo and back, `battle.html?test` landing on `/?test`, the root sending visitors to
+    the demo without the battle build, and the bench page at `/demo/bench.html`. Seen in headless Chromium.
 - **Proposed phases:** 1a. the site layout (here); 1b. the battle page (private repo, its phase 71); 1c. rebuild
   and check the site with both.
 - **Still open:** the logo intro's details (every visit or once a visit; skipped under reduced motion), decided

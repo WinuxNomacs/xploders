@@ -4,7 +4,7 @@ Fireworks, and things that explode into fireworks, on a transparent HTML canvas.
 dependencies. Options and methods follow [fireworks-js](https://fireworks.js.org/), so a fireworks-js config works
 here.
 
-**Live demo: <https://winuxnomacs.com/xploders/>**
+**Live demo: <https://winuxnomacs.com/xploders/demo/>**
 
 In the demo, click or tap the sky to launch at that spot: it launches whatever you picked last (Fireworks, Chicken,
 Jug-o-BOOM or Cow), fireworks until you pick. The demo starts at intensity 15; the library default is 30.
@@ -341,12 +341,12 @@ npm run check                     # lint, typecheck, unit tests, build, browser 
 ```
 
 Individual steps: `npm run lint`, `npm run typecheck`, `npm test` (Vitest), `npm run build` (writes `dist/`),
-`npm run build:site` (builds `dist/` and the demo site in `site/`), `npm run test:browser` (Playwright, starts its
+`npm run build:site` (builds `dist/` and the site in `site/`), `npm run test:browser` (Playwright, starts its
 own server on port 8123; needs `npm run build:site` first).
 
 ### Bench
 
-`/demo/bench.html` (also on the demo site: <https://winuxnomacs.com/xploders/bench.html>) runs fixed, seeded scenes
+`/demo/bench.html` (also on the demo site: <https://winuxnomacs.com/xploders/demo/bench.html>) runs fixed, seeded scenes
 for 5 seconds each and reports the show's work per frame and the frame rate, ready to copy. `?scene=4` runs only the
 fourth scene; `?trails=half` runs every scene with `trailResolution: 'half'`; `?quick` runs each briefly (the browser
 tests use it). The first column is JavaScript time only: the browser may finish drawing after it, so frames per
@@ -354,9 +354,11 @@ second is the figure that counts.
 
 ### Demo site
 
-The site also has a battle page, the library's weapons against aliens from a game it grew into. It is built in a
-private repository; `npm run build:site` copies its build in (from `$BATTLE_DIR`) and links it from the demo, and
-`npm run publish:site` refuses to publish without it.
+The site opens on a battle page, the library's weapons against aliens from a game it grew into; the library demo is
+at `/demo/` (with the bench page), and the two link to each other. The battle page is built in a private
+repository; `npm run build:site` copies its build in (from `$BATTLE_DIR`) as the site's front page, and keeps
+`/battle.html`, its old address, as a redirect to it. Without that build the front page sends visitors to the
+library demo, and `npm run publish:site` refuses to publish.
 
 
 ```sh
