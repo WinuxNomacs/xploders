@@ -218,8 +218,8 @@ Idea is that going to that domain will take the user directly to our demo page."
 - **Decided (user, 2026-12-08):** the main address is `xploders.net`, with an apex (`@`) record; `www.xploders.net`
   is a CNAME that redirects to it (GitHub Pages redirects `www` to the apex when the custom domain is the apex).
 - **Decided (user, 2026-12-08):** `xploders.net` opens the battle page (phase 1 makes it the site's root).
-- **The repo moves to another GitHub organization first** (the user, 2026-12-08): the domain is set up there, at
-  that time; the user does the transfer. Here, after it: the git remote, every link to the old owner or address
+- **The repo moves to another GitHub organization first** (the user, 2026-12-08): the organization and the domain
+  are set up (the user, 2026-12-08); the move waits until closer to the release, and the user does the transfer. Here, after it: the git remote, every link to the old owner or address
   (README's live demo and bench links, the demo page's README link, the battle page's in the private repo), and
   the `package.json` repository fields if added by then. To check in GitHub's docs when this is built, not from
   memory: whether old repo and Pages URLs redirect after a transfer, and verifying the domain on the organization
