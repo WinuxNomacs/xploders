@@ -6,7 +6,7 @@
   game's newer art to add (decided 2026-12-08: the battle page becomes the landing page, brought up to date with
   the logo intro and a link bar; the library demo moves to `/demo/`), then build it. Details in "Release artwork" below.
 - **Then:** 2. **xploders.net** (from `new.md`, 2026-12-08): the domain serves the demo site, so going there opens
-  the demo. Set up later, when the user is ready. Details in "xploders.net" below.
+  the demo. Set up later, when the user is ready, after the repo moves to another GitHub organization. Details in "xploders.net" below.
 - **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
   (the App Store link moved into phase 1 by the user's decision, 2026-12-08)
 
@@ -208,6 +208,12 @@ Idea is that going to that domain will take the user directly to our demo page."
 - **Decided (user, 2026-12-08):** the main address is `xploders.net`, with an apex (`@`) record; `www.xploders.net`
   is a CNAME that redirects to it (GitHub Pages redirects `www` to the apex when the custom domain is the apex).
 - **Decided (user, 2026-12-08):** `xploders.net` opens the battle page (phase 1 makes it the site's root).
+- **The repo moves to another GitHub organization first** (the user, 2026-12-08): the domain is set up there, at
+  that time; the user does the transfer. Here, after it: the git remote, every link to the old owner or address
+  (README's live demo and bench links, the demo page's README link, the battle page's in the private repo), and
+  the `package.json` repository fields if added by then. To check in GitHub's docs when this is built, not from
+  memory: whether old repo and Pages URLs redirect after a transfer, and verifying the domain on the organization
+  (protects against takeover of the domain on GitHub Pages).
 
 ## Demo: calmer default and click to fire (done)
 
