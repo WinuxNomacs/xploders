@@ -177,7 +177,7 @@ help me decide what to add to the demo."
 - **Decisions (user, 2026-12-08), as revised in the same session:**
   - **The battle page is the site's landing page.** The library's purpose on the site is the battle page; the
     library demo stays as a secondary page.
-  - **The battle page gets the release pieces** (private repo, its phase 70): brought up to date with the game,
+  - **The battle page gets the release pieces** (private repo, its phase 71): brought up to date with the game,
     locked to its main scene, the company logo intro (it plays on the landing page), and a bar along the bottom,
     always visible, with a "Coming soon to the App Store" badge (the real link at release), the user's developer
     page and the company site. The play area sits above the bar so controls and links never collide.
@@ -187,7 +187,7 @@ help me decide what to add to the demo."
   links work; the battle page's link back to the library demo points to `./demo/` (a placeholder the build rewrites
   or a path agreed with the private repo); the app icon as the site's icon if the private build ships one. The
   README's site links updated. `publish:site` still refuses without the battle build.
-- **Proposed phases:** 1a. the site layout (here); 1b. the battle page (private repo, its phase 70); 1c. rebuild
+- **Proposed phases:** 1a. the site layout (here); 1b. the battle page (private repo, its phase 71); 1c. rebuild
   and check the site with both.
 - **Still open:** the logo intro's details (every visit or once a visit; skipped under reduced motion), decided
   in the private repo.
