@@ -378,7 +378,8 @@ test('the built site opens on the battle page, which links to the library demo a
   const errors = collectErrors(page)
   await page.goto('http://site.test/')
   await expect(page.locator('#town')).toBeVisible()
-  await page.waitForTimeout(1500)
+  // the battle page opens with a short intro over it, once a tab
+  await expect(page.locator('#logo')).toHaveCount(0, { timeout: 6000 })
   expect(errors).toEqual([])
   await page.getByRole('link', { name: 'Library demo' }).click()
   await expect(page).toHaveURL('http://site.test/demo/')

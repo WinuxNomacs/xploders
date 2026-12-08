@@ -2,16 +2,17 @@
 
 ## Phases (current and upcoming)
 
-- **Up next:** 1. **Release artwork on the demo site** (from `new.md`, 2026-12-08): decide with the user what of the
-  game's newer art to add (decided 2026-12-08: the battle page becomes the landing page, brought up to date with
-  the logo intro and a link bar; the library demo moves to `/demo/`), then build it. **1a built 2026-12-08**
-  (the site layout); 1b in the private repo, then 1c. Details in "Release artwork" below.
-- **Then:** 2. **xploders.net** (from `new.md`, 2026-12-08): the domain serves the demo site, so going there opens
+- **Up next:** 1. **xploders.net** (from `new.md`, 2026-12-08): the domain serves the demo site, so going there opens
   the demo. Set up later, when the user is ready, after the repo moves to another GitHub organization. Details in "xploders.net" below.
 - **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
   (the App Store link moved into phase 1 by the user's decision, 2026-12-08)
 
 ## Done
+
+- **Release artwork on the demo site** (2026-12-08): the battle page is the site's front page and the library demo
+  moved to `/demo/` (`scripts/build-site.js`; browser tests in `test/browser/demo.spec.js`); the battle page itself
+  was brought up to date in the private repo (its phase 71). Checked together: `npm run check` with the new private
+  build passes, and the front page was seen in headless Chromium. Details in "Release artwork" below.
 
 - **The explode event and the battle page** (2026-11-29): `Xploders` is an `EventTarget` firing `explode` (where,
   when, what) after each explosion (`src/index.js`, `src/engine.js`; `test/events.test.js`, a browser test for a
@@ -163,7 +164,7 @@
   page, ESLint, Vitest (`test/*.test.js`), Playwright (`test/browser/`), engine skeleton in `src/` (fixed-step loop,
   DPR canvas, `Projectile` base, placeholder `Rocket`/`Chicken`, single burst style, seedable `Random`).
 
-## Release artwork (up next)
+## Release artwork (done)
 
 Request (`new.md`, 2026-12-08): "the xploders-game is nearing release. We need to update and add some additional
 artwork including the company logo startup screen. Review the changes to the game project since last review and
