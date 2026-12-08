@@ -180,7 +180,7 @@ help me decide what to add to the demo."
     which ships with this phase (taken from Later).
   - **Battle page (private repo):** newer scenes and newer foes from the game. These are planned and built in the
     private repo; here, the only step is rebuilding the site once they land.
-- **Proposed phases:** 1a. the demo page's pieces (here); 1b. the battle page's (private repo); 1c. rebuild and
+- **Proposed phases:** 1a. the demo page's pieces (here); 1b. the battle page's (private repo, its phase 70); 1c. rebuild and
   check the site with both.
 - **Still open:** what the App Store link shows until the game is out (left out, or a "coming soon" note), and the
   logo intro's details (on every visit or only the first; skipped under reduced motion).
@@ -195,9 +195,10 @@ Idea is that going to that domain will take the user directly to our demo page."
 - **Proposed:** a GitHub Pages custom domain. `build:site` writes a `CNAME` file containing the domain; the user
   sets the domain in the repo's Pages settings, adds the DNS records at the registrar (the values are taken from
   GitHub's Pages docs when this is built), then turns on Enforce HTTPS. The old github.io address redirects to it.
-- **Open decisions (the user's):** whether the main address is the bare domain (`xploders.net`) or `www`, with the
-  other redirecting; and whether the domain later serves more than the demo (a game page), which would change what
-  sits at its root.
+- **Decided (user, 2026-12-08):** the main address is `xploders.net`, with an apex (`@`) record; `www.xploders.net`
+  is a CNAME that redirects to it (GitHub Pages redirects `www` to the apex when the custom domain is the apex).
+- **Still open:** whether the domain later serves more than the demo (a game page), which would change what sits at
+  its root.
 
 ## Demo: calmer default and click to fire (done)
 
