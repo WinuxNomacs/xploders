@@ -2,7 +2,9 @@
 
 ## Phases (current and upcoming)
 
-- **Up next:** 1. **xploders.net** (from `new.md`, 2026-12-08): the domain serves the demo site, so going there opens
+- **Up next:** 1. **Republish the site after a fix to the battle page** (the user, 2026-12-08): the private build
+  gets a fix first (tracked in the private repo); then `npm run publish:site` with its new build, and a push of
+  `gh-pages`. 2. **xploders.net** (from `new.md`, 2026-12-08): the domain serves the demo site, so going there opens
   the demo. Set up later, when the user is ready, after the repo moves to another GitHub organization. Details in "xploders.net" below.
 - **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
   (the App Store link moved into phase 1 by the user's decision, 2026-12-08)
