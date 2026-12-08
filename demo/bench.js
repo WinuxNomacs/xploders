@@ -1,6 +1,6 @@
 // The bench page: fixed, seeded scenes, each run for a few seconds, measuring
 // how long the show's work takes per frame and how often frames arrive.
-import { Xploders } from './xploders.mjs'
+import { Xploders } from '../xploders.mjs'
 
 // `?quick` runs each scene briefly, for the browser tests; `?scene=4` runs only the fourth;
 // `?trails=half` runs every scene with `trailResolution: 'half'`.

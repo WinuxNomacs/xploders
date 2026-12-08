@@ -1,4 +1,4 @@
-import { Xploders } from './xploders.mjs'
+import { Xploders } from '../xploders.mjs'
 
 const sky = /** @type {HTMLElement} */ (document.getElementById('sky'))
 const show = new Xploders(sky, { intensity: 15 }).start()

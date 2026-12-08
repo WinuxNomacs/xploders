@@ -3,20 +3,129 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>xploders demo</title>
+    <title>xploders battle</title>
     <style>
       html,
       body {
         margin: 0;
         height: 100%;
-        background: #05060f;
+        background: #4f8cdb;
         color: #eee;
         font: 14px system-ui, sans-serif;
         overflow: hidden;
       }
+      /* the town and the sky end above the bar, so the controls and its links never collide */
+      #town,
       #sky {
         position: fixed;
-        inset: 0;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: var(--bar, 44px);
+      }
+      #town {
+        width: 100%;
+        height: calc(100% - var(--bar, 44px));
+      }
+      .dev-only {
+        display: none !important;
+      }
+      body.dev .dev-only {
+        display: flex !important;
+      }
+      #bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        min-height: 44px;
+        box-sizing: border-box;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px 20px;
+        padding: 6px 12px;
+        background: #0b1220;
+        border-top: 1px solid #2a3550;
+        font-size: 13px;
+      }
+      #bar a {
+        color: #9ecbff;
+        text-decoration: none;
+      }
+      #bar a:hover {
+        text-decoration: underline;
+      }
+      #bar .store {
+        padding: 4px 10px;
+        border: 1px solid #8a93a8;
+        border-radius: 7px;
+        background: #000;
+        color: #fff;
+        white-space: nowrap;
+      }
+      #bar .store small {
+        display: block;
+        font-size: 9px;
+        line-height: 1;
+        opacity: 0.8;
+      }
+      #boss {
+        position: fixed;
+        top: 64px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(360px, calc(100% - 32px));
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        text-align: center;
+        font-weight: 600;
+        text-shadow: 0 1px 2px #000;
+        pointer-events: none;
+      }
+      #boss[hidden] {
+        display: none;
+      }
+      #boss .meter {
+        position: relative;
+        height: 8px;
+        background: #151826cc;
+        border: 1px solid #000;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      #boss .fill {
+        position: absolute;
+        inset: 0 auto 0 0;
+        background: #e0453a;
+      }
+      #boss .floor {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: #fff;
+      }
+      #banner {
+        position: fixed;
+        top: 38%;
+        left: 0;
+        right: 0;
+        padding: 10px 16px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        background: #0b1220d9;
+        pointer-events: none;
+      }
+      #banner[hidden] {
+        display: none;
+      }
+      #sky {
+        touch-action: none;
       }
       .controls {
         position: fixed;
@@ -47,28 +156,20 @@
       button[aria-pressed='true'] {
         border-color: #9ecbff;
       }
-      .bounds {
-        flex-basis: 100%;
+      label {
         display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 8px;
+        background: #151826cc;
+        border-radius: 6px;
       }
-      .bounds[hidden] {
-        display: none;
-      }
-      .bounds input {
-        width: 110px;
-      }
-      .bounds output {
-        min-width: 3ch;
-        text-align: right;
-        font-variant-numeric: tabular-nums;
+      .weapons {
+        display: flex;
+        gap: 4px;
       }
       .howto {
-        position: fixed;
-        left: 16px;
-        bottom: 16px;
-        max-width: min(520px, calc(100% - 32px));
+        max-width: min(420px, 100%);
         background: #151826e6;
         border: 1px solid #333;
         border-radius: 8px;
@@ -77,22 +178,8 @@
       .howto summary {
         cursor: pointer;
       }
-      .howto pre {
-        overflow-x: auto;
-        background: #0b0d18;
-        padding: 8px;
-        border-radius: 6px;
-      }
       .howto a {
         color: #9ecbff;
-      }
-      label {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 8px;
-        background: #151826cc;
-        border-radius: 6px;
       }
       @media (max-width: 600px) {
         .controls {
@@ -110,77 +197,60 @@
         label {
           padding: 2px 6px;
         }
-        .bounds {
-          gap: 4px;
-        }
-        .bounds input {
-          width: 80px;
-        }
       }
     </style>
   </head>
   <body>
-    <div id="sky"></div>
+    <canvas id="town" aria-hidden="true"></canvas>
+    <div id="sky" role="img" aria-label="Aliens attacking a town; click or tap to fire the chosen weapon at them, hold to keep firing"></div>
     <div class="controls">
-      <button id="auto" type="button" aria-pressed="true">Auto: on</button>
-      <button id="fireworks" type="button">Fireworks</button>
-      <button id="chicken" type="button">Chicken</button>
-      <button id="jug" type="button">Jug-o-BOOM</button>
-      <button id="cow" type="button">Cow</button>
-      <button id="clear" type="button">Clear</button>
-      <a class="button" href="./battle.html">Battle</a>
-      <label
-        >Burst
-        <select id="burst">
-          <option value="peony">Peony</option>
-          <option value="ring">Ring</option>
-          <option value="willow">Willow</option>
-          <option value="crackle">Crackle</option>
-          <option value="fireball">Fireball</option>
-          <option value="saturn">Saturn</option>
-          <option value="shapes">Shapes</option>
-          <option value="animals">Animals</option>
+      <a class="button" href="./demo/">Library demo</a>
+      <label class="dev-only"
+        >Scene
+        <select id="scene"></select>
+      </label>
+      <span class="weapons" role="group" aria-label="Weapon">
+        <button id="w-rocket" type="button">Rocket</button>
+        <button id="w-jug" type="button">Jug-o-BOOM</button>
+        <button id="w-chicken" type="button">Chicken</button>
+        <button id="w-cow" type="button">Cow</button>
+      </span>
+      <button id="pause" type="button" aria-pressed="false">Pause</button>
+      <label class="dev-only">Drops <input id="rate" type="range" min="0" max="10" value="4" /></label>
+      <label class="dev-only"
+        >Alien level
+        <select id="level">
           <option value="mix">Mix</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
         </select>
       </label>
-      <label
-        >Theme
-        <select id="theme">
-          <option value="64bit">64-bit</option>
-          <option value="retro">Retro</option>
-        </select>
-      </label>
-      <label
-        >Chicken flight
-        <select id="flight">
-          <option value="random">Random</option>
-          <option value="rise">Rise</option>
-          <option value="cross">Cross</option>
-        </select>
-      </label>
-      <label>Intensity <input id="intensity" type="range" min="0" max="80" value="15" /></label>
-      <label><input id="halfres" type="checkbox" /> Half-res trails</label>
-      <label><input id="debug" type="checkbox" /> Boundaries</label>
-      <div class="bounds" hidden>
-        <label>Left <input id="b-left" type="range" min="0" max="800" /> <output id="b-left-value"></output></label>
-        <label>Right <input id="b-right" type="range" min="0" max="800" /> <output id="b-right-value"></output></label>
-        <label>Top <input id="b-top" type="range" min="0" max="600" /> <output id="b-top-value"></output></label>
-        <label>Bottom <input id="b-bottom" type="range" min="0" max="600" /> <output id="b-bottom-value"></output></label>
-      </div>
+      <button id="boss-now" class="dev-only" type="button">Boss</button>
+      <button id="storm" class="dev-only" type="button">Storm</button>
+      <details class="howto">
+        <summary>About</summary>
+        <p>Click or tap the sky to fire the chosen weapon there; hold to fire again every half second. The Jug-o-BOOM goes
+          through armour and reaches a bomber, the cow's steaks home in on fast flyers, the chicken's eggs pop a
+          support's bubbles, and a rocket frees a captive. Weapons take a moment to arrive, so lead your target. Hit a
+          chute and the alien drops. Now and then the mothership comes: hit its open hatches.</p>
+        <p>
+          The aliens, people and town come from xploders-game, the iOS game this library grew into, where the
+          fireworks, Jug-o-BOOM, chicken and cow are weapons against an alien invasion. Their art is all rights
+          reserved. Library: <a href="https://github.com/WinuxNomacs/xploders#readme">README on GitHub</a>.
+        </p>
+      </details>
     </div>
-    <details class="howto">
-      <summary>How to use</summary>
-      <p>Click or tap the sky to launch at that spot. It launches what you picked last (Fireworks, Chicken, Jug-o-BOOM or Cow), fireworks until you pick.</p>
-      <p>Check Boundaries to see where fireworks burst. Drag its edges or corners, or use the sliders, to change it.</p>
-      <pre><code>import { Xploders } from 'xploders'
-
-const show = new Xploders(document.querySelector('.sky'))
-show.start()
-show.launch('chicken')
-show.launch('jug')
-show.launch('cow')</code></pre>
-      <p>Options, methods, the chicken, the Jug-o-BOOM and the cow: <a href="https://github.com/WinuxNomacs/xploders#readme">README on GitHub</a>.</p>
-    </details>
-    <script type="module" src="./main.js"></script>
+    <div id="boss" hidden>
+      <span class="name">Durg: Skull Leader</span>
+      <span class="meter" role="meter" aria-label="Mothership health" aria-valuemin="0" aria-valuemax="100"><span class="fill"></span><span class="floor"></span></span>
+    </div>
+    <div id="banner" hidden aria-live="polite"></div>
+    <footer id="bar">
+      <span class="store" role="img" aria-label="Coming soon to the App Store"><small>Coming soon to the</small>App Store</span>
+      <a href="https://winuxnomacs.com">Developer: winuxnomacs.com</a>
+      <a href="https://luxel.tech">Luxel Productions: luxel.tech</a>
+    </footer>
+    <script type="module" src="./battle.min.js"></script>
   </body>
 </html>
