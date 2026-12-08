@@ -9,7 +9,7 @@ import { join } from 'node:path'
 const git = (args, opts = {}) => execFileSync('git', args, { encoding: 'utf8', ...opts }).trim()
 
 execFileSync(process.execPath, ['scripts/build-site.js'], { stdio: 'inherit' })
-if (!existsSync('site/battle.html')) {
+if (!existsSync('site/battle.min.js')) {
   throw new Error('publish-site: the site has no battle page (build it in its private repo, or set BATTLE_DIR); not publishing a site without it')
 }
 
