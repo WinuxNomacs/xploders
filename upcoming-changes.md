@@ -3,11 +3,12 @@
 ## Phases (current and upcoming)
 
 - **Up next:** 1. **Release artwork on the demo site** (from `new.md`, 2026-12-08): decide with the user what of the
-  game's newer art to add, then build it. Details in "Release artwork" below.
+  game's newer art to add (decided 2026-12-08: logo intro, icon, credit and App Store link on the demo page;
+  newer scenes and foes on the battle page), then build it. Details in "Release artwork" below.
 - **Then:** 2. **xploders.net** (from `new.md`, 2026-12-08): the domain serves the demo site, so going there opens
   the demo. Set up later, when the user is ready. Details in "xploders.net" below.
-- **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known; a link
-  to the App Store from the demo once the game is released (from `new.md`, 2026-11-29; may join phase 1)
+- **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
+  (the App Store link moved into phase 1 by the user's decision, 2026-12-08)
 
 ## Done
 
@@ -173,9 +174,16 @@ help me decide what to add to the demo."
 - **Where each change lands:** changes to the demo page are made here. Changes to the battle page are made in the
   private repo; here, the only step is rebuilding the site. By the rule in `CLAUDE.md`, the game's details stay out
   of this file.
-- **Open decisions (the user's):** which pieces to add, and where: the demo page (for example a logo intro when
-  it opens, the app icon as the site's icon, a credit line), the battle page, or both. Also whether the App Store
-  link (in Later) ships with this phase.
+- **Decisions (user, 2026-12-08):** all of these:
+  - **Demo page (here):** the company logo intro when the demo opens (its pixels fly in and the X bursts as an
+    xploders firework; a tap skips it), the app icon as the site's icon, a credit line, and the App Store link,
+    which ships with this phase (taken from Later).
+  - **Battle page (private repo):** newer scenes and newer foes from the game. These are planned and built in the
+    private repo; here, the only step is rebuilding the site once they land.
+- **Proposed phases:** 1a. the demo page's pieces (here); 1b. the battle page's (private repo); 1c. rebuild and
+  check the site with both.
+- **Still open:** what the App Store link shows until the game is out (left out, or a "coming soon" note), and the
+  logo intro's details (on every visit or only the first; skipped under reduced motion).
 
 ## xploders.net (then)
 
