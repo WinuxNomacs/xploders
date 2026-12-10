@@ -62,5 +62,7 @@ if (existsSync(join(battle, 'battle.min.js')) && existsSync(join(battle, 'battle
 writeFileSync(out('demo/index.html'), demo)
 writeFileSync(out('.nojekyll'), '') // serve files as they are, no Jekyll
 writeFileSync(out('CNAME'), 'xploders.net\n') // the Pages custom domain; a publish without it would drop the domain
+// AdSense's ads.txt at the domain root: the publisher ID is public (it is in every ad on the page)
+writeFileSync(out('ads.txt'), 'google.com, pub-5865272435231562, DIRECT, f08c47fec0942fa0\n')
 
 console.log(`${site}/ built`)
