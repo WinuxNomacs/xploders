@@ -75,7 +75,9 @@
         display: flex;
         gap: 6px;
       }
-      #bar .weapons button {
+      #bar .weapons > * {
+        box-sizing: border-box;
+        touch-action: none;
         position: relative;
         width: 52px;
         height: 52px;
@@ -90,7 +92,13 @@
         image-rendering: pixelated;
       }
       /* a weapon reloading: the share of its reload left, shaded from the top */
-      #bar .weapons button::after {
+      /* the rocket: the primary, always fired by a click or tap, not a choice */
+      #bar .weapons .primary {
+        border: 2px solid #ffc23a;
+        border-radius: 6px;
+        background: #151826;
+      }
+      #bar .weapons > *::after {
         content: '';
         position: absolute;
         inset: 0 0 auto 0;
@@ -98,9 +106,24 @@
         background: #000000a0;
         pointer-events: none;
       }
+      /* the chosen secondary */
       #bar .weapons button[aria-pressed='true'] {
-        border: 2px solid #ffc23a;
+        border: 2px solid #3fd0ff;
         background: #22263a;
+      }
+      #aim {
+        position: fixed;
+        left: -14px;
+        top: -14px;
+        width: 24px;
+        height: 24px;
+        border: 2px dashed #3fd0ff;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 5;
+      }
+      #aim[hidden] {
+        display: none;
       }
       .howto-open {
         font: inherit;
@@ -379,6 +402,92 @@
       .promo-words.flash {
         color: #fff2a0;
       }
+      /* the fake reviews: speech bubbles at the screen's sides, or one under it where there is no room */
+      .promo-review {
+        position: absolute;
+        width: 190px;
+        padding: 10px 12px;
+        background: #fffdf2;
+        border: 2px solid #3a1408;
+        border-radius: 14px;
+        box-shadow: 0 3px 0 #3a1408;
+        color: #1a1a2e;
+        font: 15px/1.25 'Pixelify Sans', system-ui, sans-serif;
+        font-variant-ligatures: none;
+      }
+      .promo-review span {
+        display: block;
+      }
+      .promo-review span + span {
+        margin-top: 6px;
+        text-align: right;
+        font-size: 12px;
+        color: #8a1e1a;
+      }
+      .promo-review::after {
+        content: '';
+        position: absolute;
+        top: 22px;
+        border: 9px solid transparent;
+      }
+      .promo-review-left {
+        top: 14%;
+        right: calc(100% + 18px);
+        transform: rotate(-3deg);
+      }
+      .promo-review-left::after {
+        left: 100%;
+        border-left-color: #3a1408;
+      }
+      .promo-review-right {
+        top: 46%;
+        left: calc(100% + 18px);
+        transform: rotate(3deg);
+      }
+      .promo-review-right::after {
+        right: 100%;
+        border-right-color: #3a1408;
+      }
+      .promo-review-solo {
+        display: none;
+        top: calc(100% + 14px);
+        left: 50%;
+        width: min(260px, calc(100vw - 48px));
+        transform: translateX(-50%);
+      }
+      .promo-review-solo::after {
+        top: auto;
+        bottom: 100%;
+        left: calc(50% - 9px);
+        border-bottom-color: #3a1408;
+      }
+      /* scale, not transform: it leaves each bubble's tilt or centring alone */
+      .promo-review.pop {
+        animation: promo-pop 0.35s ease-out;
+      }
+      @keyframes promo-pop {
+        from {
+          scale: 0.3;
+          opacity: 0;
+        }
+        70% {
+          scale: 1.08;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .promo-review.pop {
+          animation: none;
+        }
+      }
+      @media (max-width: 1239px) {
+        .promo-review-left,
+        .promo-review-right {
+          display: none;
+        }
+        .promo-review-solo {
+          display: block;
+        }
+      }
       .promo-close {
         position: absolute;
         top: -12px;
@@ -492,12 +601,14 @@
     <!-- the play-the-game screen after a beaten boss (src/promo.js fills it) -->
     <div id="promo" hidden></div>
     <div id="banner" hidden aria-live="polite"></div>
+    <!-- where a secondary dragged from its button will land -->
+    <div id="aim" hidden></div>
     <footer id="bar">
-      <span class="weapons" role="group" aria-label="Weapon">
-        <button id="w-rocket" type="button" aria-label="Rocket" title="Rocket"></button>
-        <button id="w-jug" type="button" aria-label="Jug-o-BOOM" title="Jug-o-BOOM"></button>
-        <button id="w-chicken" type="button" aria-label="Chicken" title="Chicken"></button>
-        <button id="w-cow" type="button" aria-label="Cow" title="Cow"></button>
+      <span class="weapons" role="group" aria-label="Weapons: the rocket, then the secondary to throw">
+        <span id="w-rocket" class="primary" role="img" aria-label="Rocket: every click or tap fires it" title="Rocket: click or tap"></span>
+        <button id="w-jug" type="button" aria-label="Jug-o-BOOM" title="Jug-o-BOOM: right-click, two-finger tap, or drag it to the sky"></button>
+        <button id="w-chicken" type="button" aria-label="Chicken" title="Chicken: right-click, two-finger tap, or drag it to the sky"></button>
+        <button id="w-cow" type="button" aria-label="Cow" title="Cow: right-click, two-finger tap, or drag it to the sky"></button>
       </span>
       <button id="howto-open" class="howto-open" type="button" aria-haspopup="dialog">HOW TO PLAY</button>
       <span class="links">
@@ -515,8 +626,10 @@
     <dialog id="howto" aria-labelledby="howto-title">
       <h2 id="howto-title">HOW TO PLAY</h2>
       <p>
-        Pick a weapon below, then click or tap the sky to fire it there; hold to fire again as it reloads. Each weapon
-        takes its own time to reload. Weapons take a moment to arrive, so lead your target.
+        Click or tap the sky to fire a rocket there; hold to fire again as it reloads. Right-click, or tap with two
+        fingers, to throw your secondary weapon: the Jug-o-BOOM, the chicken or the cow, picked below (if it is still
+        reloading, the next one ready goes). Or drag one from its button and let go over the sky to throw it there.
+        Each weapon takes its own time to reload, and a moment to arrive, so lead your target.
       </p>
       <ul>
         <li>The Jug-o-BOOM goes through armour and reaches a bomber.</li>
