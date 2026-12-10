@@ -103,13 +103,6 @@
         inset: 0 auto 0 0;
         background: #e0453a;
       }
-      #boss .floor {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 1px;
-        background: #fff;
-      }
       #banner {
         position: fixed;
         top: 38%;
@@ -157,6 +150,10 @@
       }
       button[aria-pressed='true'] {
         border-color: #9ecbff;
+      }
+      /* a weapon reloading: the share of its reload left, shaded from the left */
+      .weapons button {
+        background-image: linear-gradient(to right, #ffffff40 calc(var(--reload, 0) * 100%), transparent 0);
       }
       label {
         display: flex;
@@ -232,7 +229,7 @@
       <button id="storm" class="dev-only" type="button">Storm</button>
       <details class="howto">
         <summary>About</summary>
-        <p>Click or tap the sky to fire the chosen weapon there; hold to fire again every half second. The Jug-o-BOOM goes
+        <p>Click or tap the sky to fire the chosen weapon there; hold to fire again as the weapon reloads. Each weapon takes its own time to reload. The Jug-o-BOOM goes
           through armour and reaches a bomber, the cow's steaks home in on fast flyers, the chicken's eggs pop a
           support's bubbles, and a rocket frees a captive. Weapons take a moment to arrive, so lead your target. Hit a
           chute and the alien drops. Now and then the mothership comes: hit its open hatches.</p>
@@ -245,13 +242,14 @@
     </div>
     <div id="boss" hidden>
       <span class="name">Durg: Skull Leader</span>
-      <span class="meter" role="meter" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100"><span class="fill"></span><span class="floor"></span></span>
+      <span class="meter" role="meter" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100"><span class="fill"></span></span>
     </div>
     <div id="banner" hidden aria-live="polite"></div>
     <footer id="bar">
       <span class="store" role="img" aria-label="Coming soon to the App Store"><small>Coming soon to the</small>App Store</span>
       <a href="https://winuxnomacs.com">Developer: winuxnomacs.com</a>
       <a href="https://luxel.tech">Luxel Productions: luxel.tech</a>
+      <a href="./privacy/">Privacy</a>
     </footer>
     <script type="module" src="./battle.min.js"></script>
   </body>
