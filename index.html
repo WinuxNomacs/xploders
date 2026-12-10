@@ -244,7 +244,7 @@
       }
       /* the play-the-game screen: above the town, sized by --px (one of its game px) to fit the screen */
       #promo {
-        --px: min(2.5px, calc((100vw - 48px) / 244));
+        --px: min(2px, calc((100vw - 48px) / 395));
         position: fixed;
         top: max(12px, 6vh);
         left: 50%;
@@ -259,7 +259,7 @@
         align-items: center;
         gap: calc(var(--px) * 6);
         padding: calc(var(--px) * 7) calc(var(--px) * 9);
-        background: #0b1220e6;
+        background: #0b1220;
         border: 2px solid #ffc23a;
         border-radius: 10px;
         color: inherit;
@@ -282,12 +282,16 @@
         width: calc(var(--w) * var(--px));
         height: calc(var(--h) * var(--px));
       }
-      .promo-device canvas {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        image-rendering: pixelated;
+      .promo-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: calc(var(--px) * 3);
+      }
+      .promo-name {
+        font-family: 'Pixelify Sans', system-ui, sans-serif;
+        font-size: max(11px, calc(var(--px) * 8));
+        color: #e8ecf4;
       }
       .promo-device img {
         position: absolute;
@@ -297,6 +301,14 @@
       }
       .promo-device img.on {
         opacity: 1;
+      }
+      .promo-device img.promo-frame {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 1;
+        transition: none;
+        image-rendering: pixelated;
       }
       .promo-marquee {
         display: flex;
