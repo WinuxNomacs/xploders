@@ -399,6 +399,15 @@ test('the built site carries its custom domain and its ads.txt at the root', asy
   expect((await readFile('site/ads.txt', 'utf8')).trim()).toMatch(/^google\.com, pub-\d{16}, DIRECT, f08c47fec0942fa0$/)
 })
 
+test('the built site serves its privacy page at /privacy/, linked from the front page', async ({ page }) => {
+  test.skip(!(await hasBattle()), 'no battle page build (it comes from a private repo)')
+  await serveSite(page)
+  await page.goto('http://site.test/')
+  await page.getByRole('link', { name: 'Privacy' }).click()
+  await expect(page).toHaveURL('http://site.test/privacy/')
+  await expect(page.getByRole('heading', { name: 'Privacy', level: 1 })).toBeVisible()
+})
+
 test("the battle page's old address sends visitors to the site's root, keeping the query", async ({ page }) => {
   test.skip(!(await hasBattle()), 'no battle page build (it comes from a private repo)')
   await serveSite(page)
