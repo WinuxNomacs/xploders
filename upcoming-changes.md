@@ -3,8 +3,9 @@
 ## Phases (current and upcoming)
 
 - **Up next:** 1. **Ads on the site** (from `new.md`, 2026-12-10): the front page gets ad slots and its links become
-  buttons, planned and built in the private repo; here, `scripts/build-site.js` writes `ads.txt` at the site root
-  (the publisher line, from the user once AdSense approves the site), then a republish. Waits on that approval.
+  buttons, planned and built in the private repo. Built here (2026-12-10): `scripts/build-site.js` writes `ads.txt`
+  at the site root; published. The user verified the site in AdSense and requested its review (2026-12-10); the ad
+  slots wait on the approval. Before the consent message for Europe, the site needs a privacy policy page.
   Optionally, the four AAAA records for xploders.net (GitHub's docs list them).
 - **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
   (the App Store link moved into phase 1 by the user's decision, 2026-12-08)
