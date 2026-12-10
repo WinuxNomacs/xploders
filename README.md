@@ -4,7 +4,7 @@ Fireworks, and things that explode into fireworks, on a transparent HTML canvas.
 dependencies. Options and methods follow [fireworks-js](https://fireworks.js.org/), so a fireworks-js config works
 here.
 
-**Live demo: <https://winuxnomacs.com/xploders/demo/>**
+**Live demo: <https://xploders.net/demo/>**
 
 In the demo, click or tap the sky to launch at that spot: it launches whatever you picked last (Fireworks, Chicken,
 Jug-o-BOOM or Cow), fireworks until you pick. The demo starts at intensity 15; the library default is 30.
@@ -346,7 +346,7 @@ own server on port 8123; needs `npm run build:site` first).
 
 ### Bench
 
-`/demo/bench.html` (also on the demo site: <https://winuxnomacs.com/xploders/demo/bench.html>) runs fixed, seeded scenes
+`/demo/bench.html` (also on the demo site: <https://xploders.net/demo/bench.html>) runs fixed, seeded scenes
 for 5 seconds each and reports the show's work per frame and the frame rate, ready to copy. `?scene=4` runs only the
 fourth scene; `?trails=half` runs every scene with `trailResolution: 'half'`; `?quick` runs each briefly (the browser
 tests use it). The first column is JavaScript time only: the browser may finish drawing after it, so frames per
@@ -358,12 +358,13 @@ The site opens on a battle page, the library's weapons against aliens from a gam
 at `/demo/` (with the bench page), and the two link to each other. The battle page is built in a private
 repository; `npm run build:site` copies its build in (from `$BATTLE_DIR`) as the site's front page, and keeps
 `/battle.html`, its old address, as a redirect to it. Without that build the front page sends visitors to the
-library demo, and `npm run publish:site` refuses to publish.
+library demo, and `npm run publish:site` refuses to publish. The site gets a `CNAME` file with its domain,
+`xploders.net`, which GitHub Pages serves it at.
 
 
 ```sh
 npm run publish:site        # builds site/ and commits it to the gh-pages branch (does not push)
-git push origin gh-pages    # publishes it to https://winuxnomacs.com/xploders/
+git push origin gh-pages    # publishes it to https://xploders.net/
 ```
 
 ## Credits
