@@ -2,14 +2,17 @@
 
 ## Phases (current and upcoming)
 
-- **Up next:** 1. **xploders.net** (from `new.md`, 2026-12-08): the repo moved to the `xplodersgame` organization
-  (the user, 2026-12-10); the links and the `CNAME` file are on branch `xploders-net`; waiting on the DNS records.
-  Details in "xploders.net" below.
+- **Up next:** 1. **Enforce HTTPS on xploders.net** (the user, in the repo's Pages settings) once GitHub has
+  issued its certificate; optionally add the four AAAA records and point `www` at `xplodersgame.github.io`, as
+  GitHub's docs list them.
 - **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
   (the App Store link moved into phase 1 by the user's decision, 2026-12-08)
 
 ## Done
 
+- **xploders.net** (2026-12-10): the repo moved to `xplodersgame/xploders`; the site is served at
+  `https://xploders.net/` (`scripts/build-site.js` writes its `CNAME`; checked by fetching the site from GitHub's
+  Pages servers); README, demo and battle page links updated. Details in "xploders.net" below.
 - **Release artwork on the demo site** (2026-12-08): the battle page is the site's front page and the library demo
   moved to `/demo/` (`scripts/build-site.js`; browser tests in `test/browser/demo.spec.js`); the battle page itself
   was brought up to date in the private repo (its phase 71). Checked together: `npm run check` with the new private
@@ -204,7 +207,7 @@ help me decide what to add to the demo."
 - **Still open:** the logo intro's details (every visit or once a visit; skipped under reduced motion), decided
   in the private repo.
 
-## xploders.net (now)
+## xploders.net (done)
 
 - **Moved (the user, 2026-12-10):** the repo is `xplodersgame/xploders`. Checked in GitHub's transfer docs
   (2026-12-10): repo and git URLs redirect, Pages sites do not ("we don't redirect GitHub Pages associated with the
