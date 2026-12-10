@@ -61,5 +61,6 @@ if (existsSync(join(battle, 'battle.min.js')) && existsSync(join(battle, 'battle
 }
 writeFileSync(out('demo/index.html'), demo)
 writeFileSync(out('.nojekyll'), '') // serve files as they are, no Jekyll
+writeFileSync(out('CNAME'), 'xploders.net\n') // the Pages custom domain; a publish without it would drop the domain
 
 console.log(`${site}/ built`)

@@ -19,7 +19,8 @@ JavaScript ES modules with JSDoc types; `.d.ts` generated from the JSDoc.
   too); `site/battle.html` redirects to the root. Without the battle build it warns and the root redirects to the
   demo; `publish:site` refuses that. `SITE_DIR` builds elsewhere, `--site-only` skips the library build.
 - `npm run publish:site`: builds the site and commits it to the `gh-pages` branch through a temporary worktree.
-  Never pushes; pushing `gh-pages` publishes the site (GitHub Pages deploys from that branch).
+  Never pushes; pushing `gh-pages` publishes the site at https://xploders.net/ (GitHub Pages deploys from that
+  branch; the site's `CNAME` file sets the domain, so every publish must keep writing it).
 - `npm run build`: esbuild writes `dist/xploders.mjs` (ESM) and `dist/xploders.min.js` (IIFE, global `Xploders`),
   then `tsc` writes `dist/*.d.ts`.
 
