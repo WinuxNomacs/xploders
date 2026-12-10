@@ -15,6 +15,8 @@
   tests in `test/browser/demo.spec.js`; the bench test runs on the dev server). README and `CLAUDE.md` follow.
   Then (user, 2026-12-10) the library is marked not published: `"private": true` in `package.json`, the README's
   install section and the publishing rule in `CLAUDE.md` say so.
+  3. **A front page request from `new.md` (2026-12-10),** planned in the private repo; nothing here expected beyond
+  publishing the site once it is built.
   Optionally, the four AAAA records for xploders.net (GitHub's docs list them).
 - **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
   (the App Store link moved into phase 1 by the user's decision, 2026-12-08)
