@@ -52,6 +52,11 @@ if (existsSync(join(battle, 'battle.min.js')) && existsSync(join(battle, 'battle
   const back = '<a class="button" href="./">Back to the demo</a>'
   writeFileSync(out('index.html'), swap(page, back, '<a class="button" href="./demo/">Library demo</a>', 'the battle page'))
   writeFileSync(out('battle.html'), redirect('./'))
+  // the privacy page, for the site and the game, written in the private repo with the front page
+  if (existsSync(join(battle, 'privacy.html'))) {
+    mkdirSync(out('privacy'), { recursive: true })
+    copyFileSync(join(battle, 'privacy.html'), out('privacy/index.html'))
+  }
   const clear = '<button id="clear" type="button">Clear</button>'
   demo = swap(demo, clear, `${clear}\n      <a class="button" href="../">Battle</a>`, 'the demo page')
   console.log(`battle page copied from ${battle}`)
