@@ -19,6 +19,8 @@ const count = (page, what) => page.evaluate((w) => window.show.engine[w].length,
 async function serveSite(page, root = 'site') {
   const { readFile } = await import('node:fs/promises')
   const types = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript' }
+  // nothing leaves the machine: any other host (the battle page's ad script) gets an empty answer
+  await page.route((url) => url.host !== 'site.test', (route) => route.fulfill({ status: 200, body: '' }))
   await page.route('http://site.test/**', async (route) => {
     const path = new URL(route.request().url()).pathname.replace(/\/$/, '/index.html')
     try {
@@ -389,6 +391,12 @@ test('the built site opens on the battle page, which links to the library demo a
   await expect(page).toHaveURL('http://site.test/')
   await expect(page.locator('#town')).toBeVisible()
   expect(errors).toEqual([])
+})
+
+test('the built site carries its custom domain and its ads.txt at the root', async () => {
+  const { readFile } = await import('node:fs/promises')
+  expect((await readFile('site/CNAME', 'utf8')).trim()).toBe('xploders.net')
+  expect((await readFile('site/ads.txt', 'utf8')).trim()).toMatch(/^google\.com, pub-\d{16}, DIRECT, f08c47fec0942fa0$/)
 })
 
 test("the battle page's old address sends visitors to the site's root, keeping the query", async ({ page }) => {
