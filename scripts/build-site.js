@@ -5,7 +5,7 @@
 // battle page's old address, redirects to the root. Without the battle build the root redirects to the library demo
 // (publish:site refuses that). $SITE_DIR builds elsewhere (tests); --site-only skips rebuilding the library.
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 if (!process.argv.includes('--site-only')) execFileSync(process.execPath, ['scripts/build.js'], { stdio: 'inherit' })
@@ -47,7 +47,10 @@ let demo = readFileSync('demo/index.html', 'utf8')
 
 const battle = process.env.BATTLE_DIR ?? '../xploders-game/web/battle/dist'
 if (existsSync(join(battle, 'battle.min.js')) && existsSync(join(battle, 'battle.html'))) {
-  copyFileSync(join(battle, 'battle.min.js'), out('battle.min.js'))
+  // its other files go to the site's root as they are (the bundle, the link preview image, a font and its licence)
+  for (const name of readdirSync(battle)) {
+    if (name !== 'battle.html' && name !== 'privacy.html') copyFileSync(join(battle, name), out(name))
+  }
   const page = readFileSync(join(battle, 'battle.html'), 'utf8')
   const back = '<a class="button" href="./">Back to the demo</a>'
   writeFileSync(out('index.html'), swap(page, back, '<a class="button" href="./demo/">Library demo</a>', 'the battle page'))
