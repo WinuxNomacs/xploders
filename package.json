@@ -1,5 +1,6 @@
 {
   "name": "xploders",
+  "private": true,
   "version": "0.0.0",
   "description": "Fireworks, and things that explode into fireworks, on an HTML canvas. Zero dependencies.",
   "license": "MIT",

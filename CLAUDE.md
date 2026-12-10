@@ -57,6 +57,7 @@ JavaScript ES modules with JSDoc types; `.d.ts` generated from the JSDoc.
   game it shows (its rules, numbers, behaviours, art pipeline or tools). This repo has only the link and the step
   that copies the private build in; keep game details out of code, comments and docs here, `upcoming-changes.md`
   included.
-- Publishing is `npm publish` by the maintainer. No CI workflows: pushing `main` runs nothing; pushing `gh-pages`
+- Not published: the package is `private` (the user's decision, 2026-12-10: kept and maintained for the site, not
+  offered for public use for now), so `npm publish` refuses it. No CI workflows: pushing `main` runs nothing; pushing `gh-pages`
   updates the site.
 - Roadmap and decisions: `upcoming-changes.md`.

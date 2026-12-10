@@ -14,17 +14,9 @@ Jug-o-BOOM or Cow), fireworks until you pick. The demo starts at intensity 15; t
 
 ## Install
 
-```sh
-npm install xploders
-```
-
-Or with a script tag (exposes a global `Xploders`):
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/xploders/dist/xploders.min.js"></script>
-```
-
-(Not published yet.)
+Not published: the library is not on npm or a CDN (the package is marked `private`, so `npm publish` refuses it).
+From a checkout, `npm run build` writes `dist/xploders.mjs` (ES module) and `dist/xploders.min.js` (a script that
+sets a global `Xploders`).
 
 ## Usage
 
