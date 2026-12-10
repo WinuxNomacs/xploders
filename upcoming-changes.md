@@ -210,10 +210,11 @@ help me decide what to add to the demo."
   (2026-12-10): repo and git URLs redirect, Pages sites do not ("we don't redirect GitHub Pages associated with the
   repository"), so `winuxnomacs.com/xploders/` now answers 404 and the site is at `xplodersgame.github.io/xploders/`
   until the custom domain is set. The org's domain verification TXT record is in place.
-- **Order:** DNS records at the registrar first (apex A and AAAA records from GitHub's "Managing a custom domain"
-  page, `www` CNAME to `xplodersgame.github.io`); once they resolve, publish the site with its `CNAME` file and set
-  the domain in the repo's Pages settings, then Enforce HTTPS when the certificate is issued. Setting the domain
-  before DNS points at GitHub would send `github.io` visitors to a parked page.
+- **Order (GitHub's "Managing a custom domain" page, 2026-12-10):** the domain is set on the Pages site first
+  (publishing `gh-pages` with its `CNAME` file does that), then the DNS records at the registrar: apex A and AAAA
+  records with the four addresses that page lists, and `www` as a CNAME to `xplodersgame.github.io`. Setting the
+  domain first avoids a window where the DNS points at GitHub but no site claims it. Until DNS resolves,
+  `github.io` visitors are sent to the parked domain. Enforce HTTPS once GitHub has issued the certificate.
 
 Request (`new.md`, 2026-12-08): "I've purchase xploders.net for the game's main domain for use and setup later.
 Idea is that going to that domain will take the user directly to our demo page."
