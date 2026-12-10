@@ -14,10 +14,10 @@ JavaScript ES modules with JSDoc types; `.d.ts` generated from the JSDoc.
 - `npm run test:browser`: Playwright against the demo on port 8123 (it starts and stops its own server). Uses
   `dist/`, so build first.
 - `npm run build:site`: build, then the site in `site/` (git-ignored). The battle page is its front page
-  (`site/index.html`), prebuilt in a private repo (`$BATTLE_DIR`, by default `../xploders-game/web/battle/dist`);
-  the library demo and bench pages are in `site/demo/`, loading `site/xploders.mjs` (which the battle bundle imports
-  too); `site/battle.html` redirects to the root. Without the battle build it warns and the root redirects to the
-  demo; `publish:site` refuses that. `SITE_DIR` builds elsewhere, `--site-only` skips the library build.
+  (`site/index.html`), prebuilt in a private repo (`$BATTLE_DIR`, by default `../xploders-game/web/battle/dist`),
+  loading `site/xploders.mjs`; `site/battle.html` and `site/demo/` (old addresses) redirect to the root. The library
+  demo and bench pages are not on the site (the library is kept for the site, not offered for public use for now).
+  Without the battle build it warns and the root says so; `publish:site` refuses that. `SITE_DIR` builds elsewhere, `--site-only` skips the library build.
 - `npm run publish:site`: builds the site and commits it to the `gh-pages` branch through a temporary worktree.
   Never pushes; pushing `gh-pages` publishes the site at https://xploders.net/ (GitHub Pages deploys from that
   branch; the site's `CNAME` file sets the domain, so every publish must keep writing it).
@@ -45,8 +45,7 @@ JavaScript ES modules with JSDoc types; `.d.ts` generated from the JSDoc.
   its formulas as the reference.
 - `src/pointer.js`: the fireworks-js `mouse` options (canvas listeners, pointer capture, CSS-box mapping). Reduced
   motion lives in `src/index.js` (`syncMotion`) and sets `engine.calm`.
-- `demo/`: the dev page; the browser tests drive it through `window.show`. `scripts/build-site.js` puts it in the
-  site's `demo/`, rewriting its `../src/index.js` import, and links it with the battle page.
+- `demo/`: the dev page (and the bench page); the browser tests drive it through `window.show`. Not on the site.
 
 ## Rules
 
@@ -59,5 +58,5 @@ JavaScript ES modules with JSDoc types; `.d.ts` generated from the JSDoc.
   that copies the private build in; keep game details out of code, comments and docs here, `upcoming-changes.md`
   included.
 - Publishing is `npm publish` by the maintainer. No CI workflows: pushing `main` runs nothing; pushing `gh-pages`
-  updates the demo site once Pages is set to deploy from it.
+  updates the site.
 - Roadmap and decisions: `upcoming-changes.md`.

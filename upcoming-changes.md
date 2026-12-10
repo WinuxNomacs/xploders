@@ -6,13 +6,15 @@
   buttons, planned and built in the private repo. Built here (2026-12-10): `scripts/build-site.js` writes `ads.txt`
   at the site root; published. The user verified the site in AdSense and requested its review (2026-12-10); the ad
   slots wait on the approval. Before the consent message for Europe, the site needs a privacy policy page.
-  2. **Front page changes from `new.md` (2026-12-10), planned in the private repo; here, the site build follows:**
-  it copies in a privacy page (`/privacy/`) and the link preview image with the front page, and drops the front
-  page's link to the library demo (the `Back to the demo` swap in `scripts/build-site.js` goes with the private
-  page's change, in the same release). **Decided (user, 2026-12-10): the library is no longer meant for public dev
-  use; it is kept and maintained for this site until further notice.** Open, for the user when this is built: whether
-  `/demo/` stays on the site unlinked or goes, and what that means for the README's install and publish sections and
-  the `npm publish` rule in `CLAUDE.md`.
+  2. **Front page changes from `new.md` (2026-12-10), planned in the private repo; here, the site build follows.**
+  **Decided (user, 2026-12-10): the library is no longer meant for public dev use; it is kept and maintained for
+  this site until further notice; `/demo/` goes from the site (the demo stays in the repo for `npm run dev`).**
+  Built: the privacy page at `/privacy/` and the front page build's other files at the root; then (2026-12-10,
+  branch `site-no-demo`) the demo and bench pages left the site, `/demo/` redirects to the root, the
+  `Back to the demo` swap is gone, and without the front page's build the root says so (`scripts/build-site.js`,
+  tests in `test/browser/demo.spec.js`; the bench test runs on the dev server). README and `CLAUDE.md` follow.
+  Still open, for the user: the README's install section and the `npm publish` rule in `CLAUDE.md` (whether the
+  package stays publishable).
   Optionally, the four AAAA records for xploders.net (GitHub's docs list them).
 - **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
   (the App Store link moved into phase 1 by the user's decision, 2026-12-08)

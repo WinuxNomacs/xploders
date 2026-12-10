@@ -4,7 +4,8 @@ Fireworks, and things that explode into fireworks, on a transparent HTML canvas.
 dependencies. Options and methods follow [fireworks-js](https://fireworks.js.org/), so a fireworks-js config works
 here.
 
-**Live demo: <https://xploders.net/demo/>**
+In use at <https://xploders.net/>. The library is maintained for that site and is not offered for public use for
+now. Its demo page runs from a checkout (`npm run dev`, see Development).
 
 In the demo, click or tap the sky to launch at that spot: it launches whatever you picked last (Fireworks, Chicken,
 Jug-o-BOOM or Cow), fireworks until you pick. The demo starts at intensity 15; the library default is 30.
@@ -346,19 +347,19 @@ own server on port 8123; needs `npm run build:site` first).
 
 ### Bench
 
-`/demo/bench.html` (also on the demo site: <https://xploders.net/demo/bench.html>) runs fixed, seeded scenes
+`/demo/bench.html` (on the dev server) runs fixed, seeded scenes
 for 5 seconds each and reports the show's work per frame and the frame rate, ready to copy. `?scene=4` runs only the
 fourth scene; `?trails=half` runs every scene with `trailResolution: 'half'`; `?quick` runs each briefly (the browser
 tests use it). The first column is JavaScript time only: the browser may finish drawing after it, so frames per
 second is the figure that counts.
 
-### Demo site
+### Site
 
-The site opens on a battle page, the library's weapons against aliens from a game it grew into; the library demo is
-at `/demo/` (with the bench page), and the two link to each other. The battle page is built in a private
-repository; `npm run build:site` copies its build in (from `$BATTLE_DIR`) as the site's front page, and keeps
-`/battle.html`, its old address, as a redirect to it. Without that build the front page sends visitors to the
-library demo, and `npm run publish:site` refuses to publish. The site gets a `CNAME` file with its domain,
+The site is a battle page, the library's weapons against aliens from a game it grew into. It is built in a private
+repository; `npm run build:site` copies its build in (from `$BATTLE_DIR`) as the site's front page, with the built
+library beside it, and keeps `/battle.html` and `/demo/`, old addresses, as redirects to it. The library demo and
+bench pages are not on the site. Without the front page's build the site's root says so, and
+`npm run publish:site` refuses to publish. The site gets a `CNAME` file with its domain,
 `xploders.net`, which GitHub Pages serves it at, and the `ads.txt` for its ads; the privacy page comes with the front page's build and is served at `/privacy/`, and the front page build's other
 files (its link preview image, a font) go to the site's root. The browser tests answer any
 request to another host with an empty response, so they never reach the ad network.
