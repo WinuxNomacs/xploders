@@ -2,9 +2,7 @@
 
 ## Phases (current and upcoming)
 
-- **Up next:** 1. **Enforce HTTPS on xploders.net** (the user, in the repo's Pages settings) once GitHub has
-  issued its certificate; optionally add the four AAAA records and point `www` at `xplodersgame.github.io`, as
-  GitHub's docs list them.
+- **Up next:** nothing planned; optionally the four AAAA records for xploders.net (GitHub's docs list them).
 - **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
   (the App Store link moved into phase 1 by the user's decision, 2026-12-08)
 
@@ -12,7 +10,9 @@
 
 - **xploders.net** (2026-12-10): the repo moved to `xplodersgame/xploders`; the site is served at
   `https://xploders.net/` (`scripts/build-site.js` writes its `CNAME`; checked by fetching the site from GitHub's
-  Pages servers); README, demo and battle page links updated. Details in "xploders.net" below.
+  Pages servers); README, demo and battle page links updated. HTTPS enforced (the user, 2026-12-10): the
+  certificate covers `xploders.net` and `www`; `http://`, `www` and `xplodersgame.github.io/xploders/` redirect to
+  `https://xploders.net/`; the old `winuxnomacs.com/xploders/` answers 404. Details in "xploders.net" below.
 - **Release artwork on the demo site** (2026-12-08): the battle page is the site's front page and the library demo
   moved to `/demo/` (`scripts/build-site.js`; browser tests in `test/browser/demo.spec.js`); the battle page itself
   was brought up to date in the private repo (its phase 71). Checked together: `npm run check` with the new private
