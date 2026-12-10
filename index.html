@@ -242,6 +242,100 @@
       #banner[hidden] {
         display: none;
       }
+      /* the play-the-game screen: above the town, sized by --px (one of its game px) to fit the screen */
+      #promo {
+        --px: min(2.5px, calc((100vw - 48px) / 244));
+        position: fixed;
+        top: max(12px, 6vh);
+        left: 50%;
+        transform: translate(-50%, 0);
+      }
+      #promo[hidden] {
+        display: none;
+      }
+      .promo-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: calc(var(--px) * 6);
+        padding: calc(var(--px) * 7) calc(var(--px) * 9);
+        background: #0b1220e6;
+        border: 2px solid #ffc23a;
+        border-radius: 10px;
+        color: inherit;
+        text-decoration: none;
+      }
+      a.promo-link {
+        cursor: pointer;
+      }
+      a.promo-link:focus-visible {
+        outline: 3px solid #fff2a0;
+        outline-offset: 3px;
+      }
+      .promo-devices {
+        display: flex;
+        align-items: flex-end;
+        gap: calc(var(--px) * 8);
+      }
+      .promo-device {
+        position: relative;
+        width: calc(var(--w) * var(--px));
+        height: calc(var(--h) * var(--px));
+      }
+      .promo-device canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        image-rendering: pixelated;
+      }
+      .promo-device img {
+        position: absolute;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.6s;
+      }
+      .promo-device img.on {
+        opacity: 1;
+      }
+      .promo-marquee {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--px) * 6);
+      }
+      .promo-marquee canvas {
+        width: calc(74 * var(--px) * 1.2);
+        image-rendering: pixelated;
+      }
+      .promo-words {
+        font-family: 'Pixelify Sans', system-ui, sans-serif;
+        font-size: calc(var(--px) * 10);
+        line-height: 1.1;
+        letter-spacing: 0.04em;
+        text-align: center;
+        color: #ffc23a;
+        text-shadow: 0 2px 0 #3a1408;
+      }
+      .promo-words span {
+        display: block;
+        white-space: nowrap;
+      }
+      .promo-words.flash {
+        color: #fff2a0;
+      }
+      .promo-close {
+        position: absolute;
+        top: -12px;
+        right: -12px;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 2px solid #ffc23a;
+        border-radius: 50%;
+        background: #0b1220;
+        color: #ffc23a;
+        font: 16px 'Pixelify Sans', system-ui, sans-serif;
+      }
       #sky {
         touch-action: none;
       }
@@ -339,6 +433,8 @@
       <span class="name">Durg: Skull Leader</span>
       <span class="meter" role="meter" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100"><span class="fill"></span></span>
     </div>
+    <!-- the play-the-game screen after a beaten boss (src/promo.js fills it) -->
+    <div id="promo" hidden></div>
     <div id="banner" hidden aria-live="polite"></div>
     <footer id="bar">
       <span class="weapons" role="group" aria-label="Weapon">
