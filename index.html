@@ -249,6 +249,18 @@
         top: max(12px, 6vh);
         left: 50%;
         transform: translate(-50%, 0);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: calc(var(--px) * 6);
+        padding: calc(var(--px) * 7) calc(var(--px) * 9);
+        background: #0b1220;
+        border: 2px solid #ffc23a;
+        border-radius: 10px;
+      }
+      /* with the stats it is taller: smaller, to stay in the sky above the town */
+      #promo.with-stats {
+        --px: min(1.6px, calc((100vw - 48px) / 395), calc((100vh - 330px) / 220));
       }
       #promo[hidden] {
         display: none;
@@ -258,12 +270,44 @@
         flex-direction: column;
         align-items: center;
         gap: calc(var(--px) * 6);
-        padding: calc(var(--px) * 7) calc(var(--px) * 9);
-        background: #0b1220;
-        border: 2px solid #ffc23a;
-        border-radius: 10px;
         color: inherit;
         text-decoration: none;
+      }
+      .promo-stats {
+        align-self: stretch;
+        font-family: 'Pixelify Sans', system-ui, sans-serif;
+        font-variant-ligatures: none;
+        color: #e8ecf4;
+      }
+      .promo-stats[hidden] {
+        display: none;
+      }
+      .promo-stats h2 {
+        margin: 0 0 calc(var(--px) * 3);
+        font-size: max(15px, calc(var(--px) * 11));
+        font-weight: 700;
+        text-align: center;
+        text-transform: uppercase;
+        color: #ffc23a;
+        text-shadow: 0 2px 0 #3a1408;
+      }
+      .promo-stats dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: calc(var(--px) * 14);
+        row-gap: 2px;
+        margin: 0;
+        font-size: max(11px, calc(var(--px) * 7));
+      }
+      .promo-stats dl div {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        border-bottom: 1px dotted #ffc23a55;
+      }
+      .promo-stats dd {
+        margin: 0;
+        color: #fff2a0;
       }
       a.promo-link {
         cursor: pointer;
