@@ -359,7 +359,8 @@ at `/demo/` (with the bench page), and the two link to each other. The battle pa
 repository; `npm run build:site` copies its build in (from `$BATTLE_DIR`) as the site's front page, and keeps
 `/battle.html`, its old address, as a redirect to it. Without that build the front page sends visitors to the
 library demo, and `npm run publish:site` refuses to publish. The site gets a `CNAME` file with its domain,
-`xploders.net`, which GitHub Pages serves it at, and the `ads.txt` for its ads; the privacy page comes with the front page's build and is served at `/privacy/`. The browser tests answer any
+`xploders.net`, which GitHub Pages serves it at, and the `ads.txt` for its ads; the privacy page comes with the front page's build and is served at `/privacy/`, and the front page build's other
+files (its link preview image, a font) go to the site's root. The browser tests answer any
 request to another host with an empty response, so they never reach the ad network.
 
 

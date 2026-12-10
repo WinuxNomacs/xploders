@@ -399,6 +399,15 @@ test('the built site carries its custom domain and its ads.txt at the root', asy
   expect((await readFile('site/ads.txt', 'utf8')).trim()).toMatch(/^google\.com, pub-\d{16}, DIRECT, f08c47fec0942fa0$/)
 })
 
+test("the built site carries the front page's other files at its root, such as its link preview image", async () => {
+  test.skip(!(await hasBattle()), 'no battle page build (it comes from a private repo)')
+  const { readdirSync } = await import('node:fs')
+  const battle = process.env.BATTLE_DIR ?? '../xploders-game/web/battle/dist'
+  const extras = readdirSync(battle).filter((n) => n !== 'battle.html' && n !== 'privacy.html')
+  expect(extras).toContain('battle.min.js')
+  for (const name of extras) expect(readdirSync('site')).toContain(name)
+})
+
 test('the built site serves its privacy page at /privacy/, linked from the front page', async ({ page }) => {
   test.skip(!(await hasBattle()), 'no battle page build (it comes from a private repo)')
   await serveSite(page)
