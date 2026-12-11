@@ -392,6 +392,19 @@ test('the built site carries its custom domain, its ads.txt and its app-ads.txt 
   }
 })
 
+test('the built site lets search engines crawl it, and its sitemap lists every page folder and no redirect', async () => {
+  test.skip(!(await hasBattle()), 'no battle page build (it comes from a private repo)')
+  const { readFile } = await import('node:fs/promises')
+  const { existsSync } = await import('node:fs')
+  expect(await readFile('site/robots.txt', 'utf8')).toContain('Sitemap: https://xploders.net/sitemap.xml')
+  const locs = [...(await readFile('site/sitemap.xml', 'utf8')).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+  expect(locs).toContain('https://xploders.net/')
+  expect(locs).toContain('https://xploders.net/privacy/')
+  expect(locs).toContain('https://xploders.net/guide/')
+  for (const loc of locs) expect(existsSync(`site/${loc.slice('https://xploders.net/'.length)}index.html`), loc).toBe(true)
+  expect(locs.some((l) => l.includes('demo') || l.includes('battle'))).toBe(false)
+})
+
 test("the built site carries the front page's other files at its root, such as its link preview image", async () => {
   test.skip(!(await hasBattle()), 'no battle page build (it comes from a private repo)')
   const { readdirSync } = await import('node:fs')

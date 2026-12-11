@@ -35,6 +35,8 @@ copyFileSync('dist/xploders.mjs', out('xploders.mjs'))
 writeFileSync(out('demo/index.html'), redirect('../'))
 
 const battle = process.env.BATTLE_DIR ?? '../xploders-game/web/battle/dist'
+/** The site's pages, for the sitemap: the root, then each page folder (the redirects are left out) */
+const pages = ['']
 if (existsSync(join(battle, 'battle.min.js')) && existsSync(join(battle, 'battle.html'))) {
   // its other pages (the privacy page and the reading pages, written in the private repo with the front page) are
   // served at /<name>/; its other files go to the site's root as they are (the bundle, images, a font and its licence)
@@ -43,6 +45,7 @@ if (existsSync(join(battle, 'battle.min.js')) && existsSync(join(battle, 'battle
     if (name.endsWith('.html')) {
       mkdirSync(out(name.slice(0, -5)), { recursive: true })
       copyFileSync(join(battle, name), out(`${name.slice(0, -5)}/index.html`))
+      pages.push(`${name.slice(0, -5)}/`)
     } else copyFileSync(join(battle, name), out(name))
   }
   copyFileSync(join(battle, 'battle.html'), out('index.html'))
@@ -59,5 +62,13 @@ writeFileSync(out('CNAME'), 'xploders.net\n') // the Pages custom domain; a publ
 const adsLine = 'google.com, pub-5865272435231562, DIRECT, f08c47fec0942fa0\n'
 writeFileSync(out('ads.txt'), adsLine)
 writeFileSync(out('app-ads.txt'), adsLine)
+// for search engines: everything may be crawled, and the sitemap lists every page
+const origin = 'https://xploders.net/'
+writeFileSync(out('robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${origin}sitemap.xml\n`)
+const urls = pages
+  .sort()
+  .map((p) => `  <url><loc>${origin}${p}</loc></url>`)
+  .join('\n')
+writeFileSync(out('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
 
 console.log(`${site}/ built`)

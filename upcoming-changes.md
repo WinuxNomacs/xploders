@@ -24,9 +24,20 @@
   3. **A front page request from `new.md` (2026-12-10),** planned in the private repo; nothing here expected beyond
   publishing the site once it is built.
   Optionally, the four AAAA records for xploders.net (GitHub's docs list them).
+  4. **Search (SEO audit, 2026-12-11; the user asked for the quick wins and the rest in the plan).** Found: no
+  `robots.txt` or sitemap, no structured data, the front page without a canonical or favicon, the guide and aliens
+  titles without search words, and a search for "xploders game" returning the old Xploder cheat devices, not the
+  site (web search, 2026-12-11). Built (2026-12-11): the site build writes `robots.txt` and `sitemap.xml` (the root
+  and every page folder, no redirects; test in `test/browser/demo.spec.js`); in the private repo, canonicals and the
+  favicon on every page, titles naming the game, `WebSite` and `VideoGame` structured data on the front page.
+  Open: the user verifies xploders.net in Google Search Console and submits `https://xploders.net/sitemap.xml`
+  (Bing Webmaster Tools can import it). Later (this quarter): an itch.io page for the browser game linking back
+  (itch.io listings own the "free alien invasion browser game" searches), other game portals after that, and a
+  beginner's tips page. Search volumes and rankings were not measured (no SEO tool connected).
 - **To watch: a flaky site browser test.** `npm run check` has failed one browser test twice in this session's
-  runs (about 1 in 70; 2026-12-10), which one unknown: each rerun passed (105 of 105). When it shows again, note the
-  test's name and output before rerunning.
+  runs (about 1 in 70; 2026-12-10), which one unknown: each rerun passed (105 of 105). Seen again (2026-12-11):
+  "turning Auto off lets the sky burn out and stops the loop; Clear empties it", right after a long browser run in
+  the private repo had loaded the machine; it passed 3 of 3 alone. Likely a timing margin under load.
 - **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
   (the App Store link moved into phase 1 by the user's decision, 2026-12-08)
 
