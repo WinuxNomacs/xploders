@@ -414,6 +414,15 @@ test("the built site carries the front page's other files at its root, such as i
   for (const name of extras) expect(readdirSync('site')).toContain(name)
 })
 
+test("the built site carries the front page build's folders whole, such as its sounds", async () => {
+  test.skip(!(await hasBattle()), 'no battle page build (it comes from a private repo)')
+  const { readdirSync, statSync } = await import('node:fs')
+  const battle = process.env.BATTLE_DIR ?? '../xploders-game/web/battle/dist'
+  const folders = readdirSync(battle).filter((n) => statSync(`${battle}/${n}`).isDirectory())
+  expect(folders).toContain('sounds')
+  for (const folder of folders) expect(readdirSync(`site/${folder}`).sort()).toEqual(readdirSync(`${battle}/${folder}`).sort())
+})
+
 test("the built site serves each of the front page build's other pages at its own folder, /<name>/", async () => {
   test.skip(!(await hasBattle()), 'no battle page build (it comes from a private repo)')
   const { readdirSync, readFileSync } = await import('node:fs')

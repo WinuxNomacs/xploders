@@ -5,7 +5,7 @@
 // address, site/demo/, and the battle page's, site/battle.html, redirect to the root. Without the battle build the
 // root says so (publish:site refuses that). $SITE_DIR builds elsewhere (tests); --site-only skips rebuilding the library.
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 if (!process.argv.includes('--site-only')) execFileSync(process.execPath, ['scripts/build.js'], { stdio: 'inherit' })
@@ -39,14 +39,16 @@ const battle = process.env.BATTLE_DIR ?? '../xploders-game/web/battle/dist'
 const pages = ['']
 if (existsSync(join(battle, 'battle.min.js')) && existsSync(join(battle, 'battle.html'))) {
   // its other pages (the privacy page and the reading pages, written in the private repo with the front page) are
-  // served at /<name>/; its other files go to the site's root as they are (the bundle, images, a font and its licence)
+  // served at /<name>/; its other files and folders go to the site's root as they are (the bundle, images, a font and
+  // its licence, the sounds)
   for (const name of readdirSync(battle)) {
     if (name === 'battle.html') continue
     if (name.endsWith('.html')) {
       mkdirSync(out(name.slice(0, -5)), { recursive: true })
       copyFileSync(join(battle, name), out(`${name.slice(0, -5)}/index.html`))
       pages.push(`${name.slice(0, -5)}/`)
-    } else copyFileSync(join(battle, name), out(name))
+    } else if (statSync(join(battle, name)).isDirectory()) cpSync(join(battle, name), out(name), { recursive: true })
+    else copyFileSync(join(battle, name), out(name))
   }
   copyFileSync(join(battle, 'battle.html'), out('index.html'))
   writeFileSync(out('battle.html'), redirect('./'))
