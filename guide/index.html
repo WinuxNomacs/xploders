@@ -45,10 +45,19 @@
         font-family: 'Pixelify Sans', system-ui, sans-serif;
       }
       header .home {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
         color: #ffd45a;
         font-size: 1.5rem;
         text-decoration: none;
         margin-right: auto;
+      }
+      header .home img {
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        image-rendering: pixelated;
       }
       header nav {
         display: flex;
@@ -95,18 +104,71 @@
       .play {
         display: inline-block;
         margin: 0.6rem 0 0.4rem;
-        padding: 0.55rem 1.3rem;
+        padding: 0.6rem 1.4rem;
         border: 2px solid #ffd45a;
         border-radius: 6px;
-        background: #1d2a4a;
-        color: #ffd45a;
+        background: #ffd45a;
+        color: #070d1f;
         font: 600 1.15rem 'Pixelify Sans', system-ui, sans-serif;
         text-decoration: none;
       }
       .play:hover,
       .play:focus-visible {
-        background: #ffd45a;
-        color: #070d1f;
+        background: #ffe48f;
+      }
+      .play-again {
+        margin-top: 2.5rem;
+        padding: 1.2rem 1.25rem;
+        border: 2px solid #1d2a4a;
+        border-radius: 8px;
+        background: #0b1430;
+        text-align: center;
+      }
+      .play-again p {
+        margin: 0 0 0.4rem;
+      }
+      figure.shot {
+        margin: 1.4rem 0;
+      }
+      figure.shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 2px solid #1d2a4a;
+        border-radius: 8px;
+      }
+      figure.shot figcaption {
+        margin-top: 0.4rem;
+        color: #9aa3b5;
+        font-size: 0.92rem;
+      }
+      table.matchups {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0;
+      }
+      .matchups th,
+      .matchups td {
+        padding: 0.55rem 0.6rem;
+        border-bottom: 1px solid #1d2a4a;
+        text-align: left;
+        vertical-align: middle;
+      }
+      .matchups th {
+        color: #9ee6ff;
+        font-family: 'Pixelify Sans', system-ui, sans-serif;
+        font-weight: 600;
+      }
+      .matchups img {
+        height: 34px;
+        width: auto;
+        vertical-align: middle;
+        margin-right: 0.5rem;
+        image-rendering: pixelated;
+      }
+      .card.weapon img {
+        max-height: 7.5rem;
+        width: auto;
       }
       .card {
         display: grid;
@@ -163,7 +225,7 @@
   </head>
   <body>
     <header>
-      <a class="home" href="../">XPLODERS</a>
+      <a class="home" href="../"><img src="../app-icon.png" alt="" width="30" height="30" />XPLODERS</a>
       <nav aria-label="Pages">
           <a href="../">Play</a>
           <a href="../guide/" aria-current="page">Guide</a>
@@ -175,11 +237,14 @@
     <main>
       <h1>Game guide</h1>
       <p class="lede">
-        Xploders on this site is a free browser game: an endless alien invasion over Hometown, and four ridiculous
-        weapons to stop it with. This guide explains the controls, what each weapon is good at, and how to keep the
-        town standing when the sky fills up.
+        Xploders is a free browser game: an endless alien invasion over Hometown, and four ridiculous weapons to stop
+        it. Here's how to aim, what each weapon is best at, and how to keep the town standing.
       </p>
       <a class="play" href="../">PLAY NOW</a>
+      <figure class="shot">
+        <img src="../gameplay.png" width="1200" height="675" alt="The browser game: aliens parachute and fly over Hometown's shops, apartments, town hall, diner and water tower while fireworks burst in the sky" />
+        <figcaption>Hometown under attack in the browser game.</figcaption>
+      </figure>
 
       <h2>The controls</h2>
       <p>
@@ -207,44 +272,71 @@
       </p>
 
       <h2>The weapons</h2>
-      <h3>The rocket</h3>
-      <p>
-        Your main weapon, and the one you will use most. It is quick to reload and goes exactly where you click, but
-        its burst is small and hurts only the alien nearest to it. Armour soaks up half of a rocket's punch, so
-        tanks and drop ships take a lot of them. The rocket is the precise tool: it is the weapon for freeing a
-        captive from an abductor's grip, and for cutting a parachute so that the alien under it falls.
-      </p>
-      <h3>The Jug-o-BOOM</h3>
-      <p>
-        A jug of who-knows-what that goes off in the widest blast of the four, hitting everything around it twice as
-        hard as a rocket. Armour does not help against it, which makes it the answer to tanks and drop ships, and its
-        reach catches bombers hovering over the rooftops. It takes a while to reload, so save it for a crowd or a
-        tough target.
-      </p>
-      <h3>The chicken</h3>
-      <p>
-        The chicken explodes and scatters a spray of eggs, each one a small blast of its own. The eggs are what you
-        want against supports, the aliens that hang shields over their friends: one egg pops a bubble, and a spray
-        of them clears several at once. Against a crowd of grunts, a chicken thrown into the middle covers a lot of
-        ground.
-      </p>
-      <h3>The cow</h3>
-      <p>
-        The heaviest throw. The cow lands in a big, hard-hitting blast, then sends out steaks that home in on
-        targets and milk jugs that burst nearby. The steaks are the cure for fast flyers, which dash across the sky
-        too quickly to hit with anything aimed by hand.
-      </p>
+      <div class="card weapon">
+        <img src="../guide-rocket.png" alt="The rocket: a red firework rocket on a stick" />
+        <div>
+          <h3>The rocket</h3>
+          <p>
+          Your main weapon, and the one you will use most. It is quick to reload and goes exactly where you click, but
+          its burst is small and hurts only the alien nearest to it. Armour soaks up half of a rocket's punch, so
+          tanks and drop ships take a lot of them. The rocket is the precise tool: it is the weapon for freeing a
+          captive from an abductor's grip, and for cutting a parachute so that the alien under it falls.
+          </p>
+        </div>
+      </div>
+      <div class="card weapon">
+        <img src="../guide-jug.png" alt="The Jug-o-BOOM: a glazed jug with a lit fuse" />
+        <div>
+          <h3>The Jug-o-BOOM</h3>
+          <p>
+          A jug of who-knows-what that goes off in the widest blast of the four, hitting everything around it twice as
+          hard as a rocket. Armour does not help against it, which makes it the answer to tanks and drop ships, and its
+          reach catches bombers hovering over the rooftops. It takes a while to reload, so save it for a crowd or a
+          tough target.
+          </p>
+        </div>
+      </div>
+      <div class="card weapon">
+        <img src="../guide-chicken.png" alt="The chicken: a white hen, mid-flap" />
+        <div>
+          <h3>The chicken</h3>
+          <p>
+          The chicken explodes and scatters a spray of eggs, each one a small blast of its own. The eggs are what you
+          want against supports, the aliens that hang shields over their friends: one egg pops a bubble, and a spray
+          of them clears several at once. Against a crowd of grunts, a chicken thrown into the middle covers a lot of
+          ground.
+          </p>
+        </div>
+      </div>
+      <div class="card weapon">
+        <img src="../guide-cow.png" alt="The cow: a black and white cow, floating" />
+        <div>
+          <h3>The cow</h3>
+          <p>
+          The heaviest throw. The cow lands in a big, hard-hitting blast, then sends out steaks that home in on
+          targets and milk jugs that burst nearby. The steaks are the cure for fast flyers, which dash across the sky
+          too quickly to hit with anything aimed by hand.
+          </p>
+        </div>
+      </div>
 
       <h2>Which weapon for which alien</h2>
-      <ul>
-        <li>Grunts and crawlers: rockets, or a chicken into a crowd.</li>
-        <li>Tanks and drop ships: the Jug-o-BOOM, which ignores their armour.</li>
-        <li>Bombers: the Jug-o-BOOM's wide blast, before they reach the rooftops.</li>
-        <li>Abductors: a rocket on the abductor frees the person it carries.</li>
-        <li>Fast flyers: the cow, whose steaks chase them down.</li>
-        <li>Supports and their bubbles: the chicken's eggs.</li>
-        <li>Anything under a parachute: hit the chute and the alien drops.</li>
-      </ul>
+      <table class="matchups">
+        <thead>
+          <tr><th scope="col">Alien</th><th scope="col">Best answer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><img src="../guide-grunt.png" alt="" />Grunts</td><td><img src="../guide-rocket.png" alt="" />Rockets, or a chicken into a crowd</td></tr>
+          <tr><td><img src="../guide-crawler.png" alt="" />Crawlers</td><td><img src="../guide-rocket.png" alt="" />Rockets, before they reach a window</td></tr>
+          <tr><td><img src="../guide-tank.png" alt="" />Tanks</td><td><img src="../guide-jug.png" alt="" />The Jug-o-BOOM, which ignores armour</td></tr>
+          <tr><td><img src="../guide-dropShip.png" alt="" />Drop ships</td><td><img src="../guide-jug.png" alt="" />The Jug-o-BOOM, as soon as they land</td></tr>
+          <tr><td><img src="../guide-bomber.png" alt="" />Bombers</td><td><img src="../guide-jug.png" alt="" />The Jug-o-BOOM's wide blast</td></tr>
+          <tr><td><img src="../guide-abductor.png" alt="" />Abductors</td><td><img src="../guide-rocket.png" alt="" />A rocket frees the person it carries</td></tr>
+          <tr><td><img src="../guide-flyer.png" alt="" />Fast flyers</td><td><img src="../guide-cow.png" alt="" />The cow, whose steaks chase them down</td></tr>
+          <tr><td><img src="../guide-support.png" alt="" />Supports</td><td><img src="../guide-chicken.png" alt="" />The chicken's eggs pop their bubbles</td></tr>
+        </tbody>
+      </table>
+      <p>Anything still under a parachute: hit the chute and the alien drops.</p>
       <p>The <a href="../aliens/">field guide to the aliens</a> has every invader and both bosses in detail.</p>
 
       <h2>Bosses</h2>
@@ -280,14 +372,18 @@
       <h2>The full game</h2>
       <p>
         The browser game is a taste of Xploders for iPhone and iPad, which adds ten towns, many more weapons, power-ups,
-        a prize wheel, shops, more bosses and much more. Read about it on the <a href="../about/">story and about</a>
-        page, or see the <a href="../faq/">questions and answers</a>.
+        a prize wheel, shops, more bosses and much more. Read <a href="../about/">the story of Xploders</a>, or see
+        the <a href="../faq/">FAQ</a>.
       </p>
+      <div class="play-again">
+        <p>The aliens are still coming.</p>
+        <a class="play" href="../">PLAY XPLODERS FREE</a>
+      </div>
     </main>
     <footer>
       <p>
-        Xploders is made by <a href="https://luxel.tech/#productions">Luxel Productions</a>. Creator:
-        <a href="https://winuxnomacs.com">winuxnomacs.com</a>. <a href="../privacy/">Privacy</a>
+        Xploders is made by <a href="https://luxel.tech/#productions">Luxel Productions</a>. Created by
+        Winux Nomacs (<a href="https://winuxnomacs.com">winuxnomacs.com</a>). <a href="../privacy/">Privacy</a>
       </p>
     </footer>
   </body>
