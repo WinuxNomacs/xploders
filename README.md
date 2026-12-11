@@ -352,7 +352,7 @@ repository; `npm run build:site` copies its build in (from `$BATTLE_DIR`) as the
 library beside it, and keeps `/battle.html` and `/demo/`, old addresses, as redirects to it. The library demo and
 bench pages are not on the site. Without the front page's build the site's root says so, and
 `npm run publish:site` refuses to publish. The site gets a `CNAME` file with its domain,
-`xploders.net`, which GitHub Pages serves it at, the `ads.txt` and `app-ads.txt` for its ads and the app's, and a `robots.txt` and `sitemap.xml` (the root and every page folder) for search engines; the front page build's other pages (the privacy page, and its reading pages) are each served at their own folder,
+`xploders.net`, which GitHub Pages serves it at, the `ads.txt` and `app-ads.txt` for its ads and the app's, and a `robots.txt` and `sitemap.xml` (the root and every page folder) for search engines; the front page build's other files and folders (its sounds among them) go to the root as they are, and its other pages (the privacy page, and its reading pages) are each served at their own folder,
 `/<name>/`, and its other
 files (its link preview image, a font) go to the site's root. The browser tests answer any
 request to another host with an empty response, so they never reach the ad network.
