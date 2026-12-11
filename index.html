@@ -532,7 +532,8 @@
       }
       .promo-words {
         font-family: 'Pixelify Sans', system-ui, sans-serif;
-        font-size: calc(var(--px) * 10);
+        /* never under 11 px: on a phone the screen's scale made it under 9 */
+        font-size: max(11px, calc(var(--px) * 10));
         line-height: 1.1;
         letter-spacing: 0.04em;
         text-align: center;
