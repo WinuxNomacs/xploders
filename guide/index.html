@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Game guide - Xploders</title>
+    <meta name="description" content="How to play Xploders in your browser: the rocket, the Jug-o-BOOM, the chicken and the cow, which alien each one answers, and tips for saving the town." />
+    <link rel="canonical" href="https://xploders.net/guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Xploders" />
+    <meta property="og:title" content="Game guide - Xploders" />
+    <meta property="og:description" content="How to play Xploders in your browser: the rocket, the Jug-o-BOOM, the chicken and the cow, which alien each one answers, and tips for saving the town." />
+    <meta property="og:url" content="https://xploders.net/guide/" />
+    <meta property="og:image" content="https://xploders.net/preview.png" />
+    <meta name="theme-color" content="#070D1F" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5865272435231562" crossorigin="anonymous"></script>
+    <style>
+      @font-face {
+        font-family: 'Pixelify Sans';
+        src: url('../pixelify-sans.ttf') format('truetype');
+        font-display: swap;
+      }
+      body {
+        margin: 0;
+        background: #070d1f;
+        color: #e6eaf0;
+        font: 17px/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-variant-ligatures: none; /* Pixelify Sans joins fi and fl */
+      }
+      header,
+      main,
+      footer {
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem 1.1rem;
+        padding-top: 1.1rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 2px solid #1d2a4a;
+        font-family: 'Pixelify Sans', system-ui, sans-serif;
+      }
+      header .home {
+        color: #ffd45a;
+        font-size: 1.5rem;
+        text-decoration: none;
+        margin-right: auto;
+      }
+      header nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem 1rem;
+      }
+      header nav a {
+        color: #e6eaf0;
+        text-decoration: none;
+      }
+      header nav a[aria-current='page'] {
+        color: #3fd0ff;
+        text-decoration: underline;
+        text-underline-offset: 0.3em;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'Pixelify Sans', system-ui, sans-serif;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      h1 {
+        font-size: 2.2rem;
+        margin: 2rem 0 0.5rem;
+      }
+      h2 {
+        margin-top: 2.4rem;
+        color: #ffd45a;
+        font-size: 1.45rem;
+      }
+      h3 {
+        margin: 1.6rem 0 0.4rem;
+        font-size: 1.15rem;
+        color: #9ee6ff;
+      }
+      a {
+        color: #9ecbff;
+      }
+      .lede {
+        font-size: 1.12rem;
+        color: #c9d1e0;
+      }
+      .play {
+        display: inline-block;
+        margin: 0.6rem 0 0.4rem;
+        padding: 0.55rem 1.3rem;
+        border: 2px solid #ffd45a;
+        border-radius: 6px;
+        background: #1d2a4a;
+        color: #ffd45a;
+        font: 600 1.15rem 'Pixelify Sans', system-ui, sans-serif;
+        text-decoration: none;
+      }
+      .play:hover,
+      .play:focus-visible {
+        background: #ffd45a;
+        color: #070d1f;
+      }
+      .card {
+        display: grid;
+        grid-template-columns: 9rem 1fr;
+        gap: 0 1.25rem;
+        align-items: start;
+        margin: 1.4rem 0;
+        padding: 1rem 1.1rem;
+        border: 2px solid #1d2a4a;
+        border-radius: 8px;
+        background: #0b1430;
+      }
+      .card img {
+        justify-self: center;
+        max-width: 100%;
+        height: auto;
+        image-rendering: pixelated;
+        margin-top: 0.6rem;
+      }
+      .card h3 {
+        margin-top: 0.2rem;
+      }
+      .card p {
+        margin: 0.4rem 0;
+      }
+      .card .counter {
+        color: #ffd45a;
+      }
+      @media (max-width: 34rem) {
+        .card {
+          grid-template-columns: 1fr;
+        }
+      }
+      dt {
+        font-weight: 700;
+        margin-top: 1.3rem;
+        color: #9ee6ff;
+      }
+      dd {
+        margin: 0.3rem 0 0;
+      }
+      footer {
+        margin-top: 3rem;
+        padding-top: 1rem;
+        padding-bottom: 2.5rem;
+        border-top: 2px solid #1d2a4a;
+        color: #9aa3b5;
+        font-size: 0.92rem;
+      }
+      footer a {
+        color: #9aa3b5;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="home" href="../">XPLODERS</a>
+      <nav aria-label="Pages">
+          <a href="../">Play</a>
+          <a href="../guide/" aria-current="page">Guide</a>
+          <a href="../aliens/">Aliens</a>
+          <a href="../about/">About</a>
+          <a href="../faq/">FAQ</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Game guide</h1>
+      <p class="lede">
+        Xploders on this site is a free browser game: an endless alien invasion over Hometown, and four ridiculous
+        weapons to stop it with. This guide explains the controls, what each weapon is good at, and how to keep the
+        town standing when the sky fills up.
+      </p>
+      <a class="play" href="../">PLAY NOW</a>
+
+      <h2>The controls</h2>
+      <p>
+        Everything happens in the sky above the town. You have one main weapon, the rocket, and three secondary
+        weapons: the Jug-o-BOOM, the chicken and the cow. The row of buttons at the bottom of the screen shows them
+        all, and the one with the blue border is the secondary you have chosen.
+      </p>
+      <h3>With a mouse</h3>
+      <ul>
+        <li><strong>Left click</strong> anywhere in the sky fires a rocket at that spot. Hold the button down to keep firing as it reloads.</li>
+        <li><strong>Right click</strong> throws your chosen secondary weapon at that spot.</li>
+        <li><strong>Drag</strong> a weapon from its button and let go over the sky to throw that one exactly where you want it.</li>
+      </ul>
+      <h3>On a phone or tablet</h3>
+      <ul>
+        <li><strong>Tap</strong> the sky to fire a rocket; hold your finger down to keep firing.</li>
+        <li><strong>Tap with two fingers</strong> to throw your secondary weapon between them.</li>
+        <li><strong>Drag</strong> a weapon from its button, just like with a mouse.</li>
+      </ul>
+      <p>
+        Every weapon has its own reload time, shown by the shading on its button. If the secondary you picked is
+        still reloading when you call for it, the next one that is ready goes instead, so a quick right click or
+        two-finger tap is never wasted. Nothing arrives instantly either: each throw takes a moment to fly up, so
+        aim a little ahead of anything that moves.
+      </p>
+
+      <h2>The weapons</h2>
+      <h3>The rocket</h3>
+      <p>
+        Your main weapon, and the one you will use most. It is quick to reload and goes exactly where you click, but
+        its burst is small and hurts only the alien nearest to it. Armour soaks up half of a rocket's punch, so
+        tanks and drop ships take a lot of them. The rocket is the precise tool: it is the weapon for freeing a
+        captive from an abductor's grip, and for cutting a parachute so that the alien under it falls.
+      </p>
+      <h3>The Jug-o-BOOM</h3>
+      <p>
+        A jug of who-knows-what that goes off in the widest blast of the four, hitting everything around it twice as
+        hard as a rocket. Armour does not help against it, which makes it the answer to tanks and drop ships, and its
+        reach catches bombers hovering over the rooftops. It takes a while to reload, so save it for a crowd or a
+        tough target.
+      </p>
+      <h3>The chicken</h3>
+      <p>
+        The chicken explodes and scatters a spray of eggs, each one a small blast of its own. The eggs are what you
+        want against supports, the aliens that hang shields over their friends: one egg pops a bubble, and a spray
+        of them clears several at once. Against a crowd of grunts, a chicken thrown into the middle covers a lot of
+        ground.
+      </p>
+      <h3>The cow</h3>
+      <p>
+        The heaviest throw. The cow lands in a big, hard-hitting blast, then sends out steaks that home in on
+        targets and milk jugs that burst nearby. The steaks are the cure for fast flyers, which dash across the sky
+        too quickly to hit with anything aimed by hand.
+      </p>
+
+      <h2>Which weapon for which alien</h2>
+      <ul>
+        <li>Grunts and crawlers: rockets, or a chicken into a crowd.</li>
+        <li>Tanks and drop ships: the Jug-o-BOOM, which ignores their armour.</li>
+        <li>Bombers: the Jug-o-BOOM's wide blast, before they reach the rooftops.</li>
+        <li>Abductors: a rocket on the abductor frees the person it carries.</li>
+        <li>Fast flyers: the cow, whose steaks chase them down.</li>
+        <li>Supports and their bubbles: the chicken's eggs.</li>
+        <li>Anything under a parachute: hit the chute and the alien drops.</li>
+      </ul>
+      <p>The <a href="../aliens/">field guide to the aliens</a> has every invader and both bosses in detail.</p>
+
+      <h2>Bosses</h2>
+      <p>
+        Every so often the sky goes quiet and a boss arrives: Durg the Skull Leader, a huge mothership, or Xynak, the
+        jetpack-wearing Air Ranger. The two take turns. A boss has far more strength than any alien, and each one has
+        a weak moment: Durg's open hatches take much more damage than its hull, and a solid hit on Xynak makes it
+        drop whoever it is carrying. Wear a boss down and it flees off the side of the screen, trailing smoke. Leave
+        it alone and it eventually leaves on its own.
+      </p>
+      <p>
+        When a boss is gone, the town gets to work: the damaged buildings are rebuilt one after another, from left to
+        right. If you beat the boss, you also see your score for the session so far: shots fired and missed, your
+        accuracy, aliens destroyed, people eaten or taken, buildings lost, and an estimate of the damage in dollars.
+      </p>
+
+      <h2>Tips</h2>
+      <ul>
+        <li>
+          Watch the people in the street. Grunts and tanks go for them on foot, crawlers climb the buildings to get at
+          the people inside, and abductors swoop down to grab them. Deal with whoever is closest to a person first.
+        </li>
+        <li>Hit aliens while they are still under their parachutes. A cut chute drops them, and they are slow targets up there.</li>
+        <li>Keep a secondary weapon ready for the dangerous ones, and let the rocket handle the rest.</li>
+        <li>Lead your shots. Bombers drift, fast flyers dash and stop, and everything you throw takes a moment to get there.</li>
+        <li>
+          Watch the buildings. Damaged buildings smoke, and a building that takes too much falls; between bosses the
+          town only rebuilds after the boss leaves, so a careless stretch costs you for a while.
+        </li>
+        <li>Storms come and go over Hometown. They only change the look of the sky, so keep firing.</li>
+      </ul>
+
+      <h2>The full game</h2>
+      <p>
+        The browser game is a taste of Xploders for iPhone and iPad, which adds ten towns, many more weapons, power-ups,
+        a prize wheel, shops, more bosses and much more. Read about it on the <a href="../about/">story and about</a>
+        page, or see the <a href="../faq/">questions and answers</a>.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Xploders is made by <a href="https://luxel.tech">Luxel Productions</a>. Creator:
+        <a href="https://winuxnomacs.com">winuxnomacs.com</a>. <a href="../privacy/">Privacy</a>
+      </p>
+    </footer>
+  </body>
+</html>
