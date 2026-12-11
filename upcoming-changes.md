@@ -30,8 +30,8 @@
   site (web search, 2026-12-11). Built (2026-12-11): the site build writes `robots.txt` and `sitemap.xml` (the root
   and every page folder, no redirects; test in `test/browser/demo.spec.js`); in the private repo, canonicals and the
   favicon on every page, titles naming the game, `WebSite` and `VideoGame` structured data on the front page.
-  Open: the user verifies xploders.net in Google Search Console and submits `https://xploders.net/sitemap.xml`
-  (Bing Webmaster Tools can import it). Later (this quarter): an itch.io page for the browser game linking back
+  Done by the user (2026-12-11): xploders.net verified in Google Search Console (a Domain property, by a DNS TXT
+  record) and `https://xploders.net/sitemap.xml` submitted. Optional: Bing Webmaster Tools can import it. Later (this quarter): an itch.io page for the browser game linking back
   (itch.io listings own the "free alien invasion browser game" searches), other game portals after that, and a
   beginner's tips page. Search volumes and rankings were not measured (no SEO tool connected).
 - **To watch: a flaky site browser test.** `npm run check` has failed one browser test twice in this session's
