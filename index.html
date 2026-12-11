@@ -160,6 +160,89 @@
       #aim[hidden] {
         display: none;
       }
+      /* the weapons and the sound button: one group (on phones, the first row) */
+      .play-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #sound-open {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        border-color: #2a3550;
+        color: #c8d2e0;
+      }
+      #sound-open svg path {
+        fill: currentColor;
+      }
+      #sound-open .cross,
+      #sound-open.muted .waves {
+        display: none;
+      }
+      #sound-open.muted .cross {
+        display: inline;
+      }
+      #sound-open.muted {
+        color: #8fa3c2;
+      }
+      #sound-panel {
+        position: fixed;
+        left: 12px;
+        bottom: calc(var(--bar, 44px) + 8px);
+        z-index: 6;
+        display: grid;
+        gap: 8px;
+        width: 220px;
+        padding: 12px 14px;
+        background: #0b1220f2;
+        border: 1px solid #2a3550;
+        border-radius: 10px;
+        font-family: 'Pixelify Sans', system-ui, sans-serif;
+        font-variant-ligatures: none;
+        color: #e8ecf4;
+      }
+      #sound-panel[hidden] {
+        display: none;
+      }
+      #sound-panel label {
+        display: flex;
+        justify-content: space-between;
+        padding: 0;
+        background: none;
+        letter-spacing: 0.05em;
+      }
+      #sound-panel output {
+        color: #ffc23a;
+      }
+      #sound-panel input {
+        width: 100%;
+        min-height: 32px;
+        accent-color: #ffc23a;
+      }
+      #sound-panel #mute {
+        min-height: 40px;
+        letter-spacing: 0.05em;
+        border-color: #ffc23a;
+        color: #ffc23a;
+      }
+      #sound-panel #mute[aria-pressed='true'] {
+        background: #ffc23a;
+        color: #0b1220;
+      }
+      #sound-panel .small {
+        margin: 0;
+        font-size: 12px;
+        color: #8fa3c2;
+      }
+      /* no keyboard to press M on */
+      @media (pointer: coarse) {
+        #sound-panel .small {
+          display: none;
+        }
+      }
       .howto-open {
         font: inherit;
         font-size: 16px;
@@ -692,7 +775,7 @@
           justify-content: center;
           column-gap: 8px;
         }
-        #bar .weapons {
+        #bar .play-row {
           flex: 1 0 100%;
           justify-content: center;
         }
@@ -766,11 +849,14 @@
     <!-- where a secondary dragged from its button will land -->
     <div id="aim" hidden></div>
     <footer id="bar">
+      <span class="play-row">
       <span class="weapons" role="group" aria-label="Weapons: the rocket, then the secondary to throw">
         <span id="w-rocket" class="primary" role="img" aria-label="Rocket: every click or tap fires it" title="Rocket: click or tap"></span>
         <button id="w-jug" type="button" aria-label="Jug-o-BOOM" title="Jug-o-BOOM: right-click, two-finger tap, or drag it to the sky"></button>
         <button id="w-chicken" type="button" aria-label="Chicken" title="Chicken: right-click, two-finger tap, or drag it to the sky"></button>
         <button id="w-cow" type="button" aria-label="Cow" title="Cow: right-click, two-finger tap, or drag it to the sky"></button>
+      </span>
+      <button id="sound-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sound-panel" title="Sound (M mutes)"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" shape-rendering="crispEdges"><path class="cone" d="M2 6h3l4-3v10l-4-3H2z"/><path class="waves" d="M11 5h1v6h-1zM13 3h1v10h-1z"/><path class="cross" d="M11 6h1v1h-1zM12 7h1v1h-1zM13 8h1v1h-1zM14 9h1v1h-1zM14 6h1v1h-1zM13 7h1v1h-1zM12 8h1v1h-1zM11 9h1v1h-1z"/></svg><span class="visually-hidden">Sound</span></button>
       </span>
       <button id="howto-open" class="howto-open" type="button" aria-haspopup="dialog">HOW TO PLAY</button>
       <span class="links">
@@ -788,6 +874,13 @@
         >
       </span>
     </footer>
+    <!-- the sound: one volume and a mute for the effects and the music, kept in the browser (src/sound.js) -->
+    <div id="sound-panel" role="dialog" aria-label="Sound" hidden>
+      <label for="volume">VOLUME <output id="volume-out" for="volume">50%</output></label>
+      <input id="volume" type="range" min="0" max="100" step="5" value="50" />
+      <button id="mute" type="button" aria-pressed="false">MUTE</button>
+      <p class="small">M mutes and unmutes.</p>
+    </div>
     <dialog id="howto" aria-labelledby="howto-title">
       <h2 id="howto-title">HOW TO PLAY</h2>
       <p>Click or tap the sky to fire a rocket. Hold to keep firing.</p>
@@ -796,6 +889,7 @@
         Pick it below, or drag one from its button onto the sky.
       </p>
       <p>Everything takes a moment to arrive, so aim ahead of moving targets.</p>
+      <p>The speaker button sets the sound's volume; M mutes it.</p>
       <ul>
         <li>The Jug-o-BOOM goes through armour and reaches a bomber.</li>
         <li>The cow's steaks home in on fast flyers.</li>
