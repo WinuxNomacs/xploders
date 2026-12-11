@@ -409,6 +409,15 @@ test('the built site serves its privacy page at /privacy/, linked from the front
   await expect(page.getByRole('heading', { name: 'Privacy', level: 1 })).toBeVisible()
 })
 
+test('the privacy page has a privacy choices section at /privacy/#choices, for the App Store\'s Privacy Choices link', async ({ page }) => {
+  test.skip(!(await hasBattle()), 'no battle page build (it comes from a private repo)')
+  await serveSite(page)
+  await page.goto('http://site.test/privacy/#choices')
+  const heading = page.getByRole('heading', { name: 'Your privacy choices', level: 2 })
+  await expect(heading).toHaveAttribute('id', 'choices')
+  await expect(heading).toBeInViewport()
+})
+
 test("the battle page's old address sends visitors to the site's root, keeping the query", async ({ page }) => {
   test.skip(!(await hasBattle()), 'no battle page build (it comes from a private repo)')
   await serveSite(page)
