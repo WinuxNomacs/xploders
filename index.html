@@ -159,7 +159,8 @@
       #bar #app-store canvas {
         border-radius: 7px;
       }
-      #bar #developer canvas {
+      #bar #developer canvas,
+      #bar #guide img {
         width: auto;
       }
       #bar a.link:hover .label {
@@ -595,6 +596,7 @@
       @media (max-width: 600px) {
         #bar {
           justify-content: center;
+          column-gap: 8px;
         }
         #bar .weapons {
           flex: 1 0 100%;
@@ -603,6 +605,15 @@
         .howto-open {
           font-size: 14px;
           padding: 8px 10px;
+        }
+        /* four links beside HOW TO PLAY on one row */
+        #bar .links {
+          gap: 2px;
+        }
+        #bar .link {
+          width: 52px;
+          font-size: 9.5px;
+          letter-spacing: 0.02em;
         }
         .controls {
           top: 8px;
@@ -662,6 +673,9 @@
       </span>
       <button id="howto-open" class="howto-open" type="button" aria-haspopup="dialog">HOW TO PLAY</button>
       <span class="links">
+        <a id="guide" class="link" href="./guide/" aria-label="Game guide: weapons, aliens and tips"
+          ><span class="pic"><img src="./guide-grunt.png" alt="" width="22" height="32" /></span><span class="label">GUIDE</span></a
+        >
         <span id="app-store" class="link" role="img" aria-label="Xploders: coming soon to the App Store" title="Coming soon to the App Store"
           ><span class="pic"></span><span class="label">APP STORE</span></span
         >
