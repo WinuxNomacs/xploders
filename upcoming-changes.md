@@ -20,6 +20,9 @@
   3. **A front page request from `new.md` (2026-12-10),** planned in the private repo; nothing here expected beyond
   publishing the site once it is built.
   Optionally, the four AAAA records for xploders.net (GitHub's docs list them).
+- **To watch: a flaky site browser test.** `npm run check` has failed one browser test twice in this session's
+  runs (about 1 in 70; 2026-12-10), which one unknown: each rerun passed (105 of 105). When it shows again, note the
+  test's name and output before rerunning.
 - **Later:** projectile extras (spin, fuse) and new launchable objects, shaped when the next object is known
   (the App Store link moved into phase 1 by the user's decision, 2026-12-08)
 
