@@ -36,17 +36,17 @@ writeFileSync(out('demo/index.html'), redirect('../'))
 
 const battle = process.env.BATTLE_DIR ?? '../xploders-game/web/battle/dist'
 if (existsSync(join(battle, 'battle.min.js')) && existsSync(join(battle, 'battle.html'))) {
-  // its other files go to the site's root as they are (the bundle, the link preview image, a font and its licence)
+  // its other pages (the privacy page and the reading pages, written in the private repo with the front page) are
+  // served at /<name>/; its other files go to the site's root as they are (the bundle, images, a font and its licence)
   for (const name of readdirSync(battle)) {
-    if (name !== 'battle.html' && name !== 'privacy.html') copyFileSync(join(battle, name), out(name))
+    if (name === 'battle.html') continue
+    if (name.endsWith('.html')) {
+      mkdirSync(out(name.slice(0, -5)), { recursive: true })
+      copyFileSync(join(battle, name), out(`${name.slice(0, -5)}/index.html`))
+    } else copyFileSync(join(battle, name), out(name))
   }
   copyFileSync(join(battle, 'battle.html'), out('index.html'))
   writeFileSync(out('battle.html'), redirect('./'))
-  // the privacy page, for the site and the game, written in the private repo with the front page
-  if (existsSync(join(battle, 'privacy.html'))) {
-    mkdirSync(out('privacy'), { recursive: true })
-    copyFileSync(join(battle, 'privacy.html'), out('privacy/index.html'))
-  }
   console.log(`battle page copied from ${battle}`)
 } else {
   writeFileSync(out('index.html'), '<!doctype html>\n<html lang="en"><head><meta charset="utf-8" /><title>xploders</title></head><body><p>No front page in this build.</p></body></html>\n')

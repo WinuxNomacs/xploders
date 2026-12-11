@@ -396,9 +396,20 @@ test("the built site carries the front page's other files at its root, such as i
   test.skip(!(await hasBattle()), 'no battle page build (it comes from a private repo)')
   const { readdirSync } = await import('node:fs')
   const battle = process.env.BATTLE_DIR ?? '../xploders-game/web/battle/dist'
-  const extras = readdirSync(battle).filter((n) => n !== 'battle.html' && n !== 'privacy.html')
+  const extras = readdirSync(battle).filter((n) => !n.endsWith('.html'))
   expect(extras).toContain('battle.min.js')
   for (const name of extras) expect(readdirSync('site')).toContain(name)
+})
+
+test("the built site serves each of the front page build's other pages at its own folder, /<name>/", async () => {
+  test.skip(!(await hasBattle()), 'no battle page build (it comes from a private repo)')
+  const { readdirSync, readFileSync } = await import('node:fs')
+  const battle = process.env.BATTLE_DIR ?? '../xploders-game/web/battle/dist'
+  const pages = readdirSync(battle).filter((n) => n.endsWith('.html') && n !== 'battle.html')
+  expect(pages).toContain('privacy.html')
+  for (const name of pages) {
+    expect(readFileSync(`site/${name.slice(0, -5)}/index.html`, 'utf8')).toBe(readFileSync(`${battle}/${name}`, 'utf8'))
+  }
 })
 
 test('the built site serves its privacy page at /privacy/, linked from the front page', async ({ page }) => {
