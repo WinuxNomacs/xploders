@@ -369,6 +369,56 @@
       .promo-device img.on {
         opacity: 1;
       }
+      /* the Duo folding: the left half turns over the hinge, then the closed Duo turns sideways (--fold, --turn) */
+      .promo-fold {
+        perspective: calc(500 * var(--px));
+      }
+      .duo-turn {
+        position: absolute;
+        inset: 0;
+        transform-origin: 75% 50%;
+        /* turned, it slides from over the right half to the middle, under its name */
+        transform: translateX(calc(var(--turn, 0) * -25%)) rotate(calc(var(--turn, 0) * -90deg));
+        transform-style: preserve-3d;
+      }
+      .duo-right {
+        position: absolute;
+        inset: 0;
+        clip-path: inset(0 0 0 50%);
+      }
+      .duo-flap {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 50%;
+        height: 100%;
+        transform-origin: 100% 50%;
+        transform: rotateY(calc(var(--fold, 0) * 180deg));
+        transform-style: preserve-3d;
+      }
+      .duo-front {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 200%;
+        height: 100%;
+        clip-path: inset(0 50% 0 0);
+        backface-visibility: hidden;
+      }
+      .duo-back {
+        position: absolute;
+        inset: 0;
+        transform: rotateY(180deg) translateZ(1px);
+        backface-visibility: hidden;
+      }
+      .duo-closed {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: calc(var(--cw) * var(--px));
+        height: calc(var(--ch) * var(--px));
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
       .promo-device img.promo-frame {
         inset: 0;
         width: 100%;
