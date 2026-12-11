@@ -417,7 +417,7 @@
         top: 50%;
         width: calc(var(--cw) * var(--px));
         height: calc(var(--ch) * var(--px));
-        transform: translate(-50%, -50%) rotate(90deg);
+        transform: translate(-50%, -50%) rotate(90deg) scale(calc(var(--fit) + (1 - var(--fit)) * var(--turn, 0)));
       }
       .promo-device img.promo-frame {
         inset: 0;
