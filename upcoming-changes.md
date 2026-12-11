@@ -5,7 +5,9 @@
 - **Up next:** 1. **Ads on the site** (from `new.md`, 2026-12-10): the front page gets ad slots and its links become
   buttons, planned and built in the private repo. Built here (2026-12-10): `scripts/build-site.js` writes `ads.txt`
   at the site root; published. The user verified the site in AdSense and requested its review (2026-12-10); AdSense
-  shows the `ads.txt` status as Authorized (the user, 2026-12-10). The ad slots still wait on the site's approval. Before the consent message for Europe, the site needs a privacy policy page.
+  shows the `ads.txt` status as Authorized (the user, 2026-12-10). The ad slots still wait on the site's approval.
+  The European regulations message is published (the user, 2026-12-10): xploders.net, English, Consent, Manage
+  options and Do not consent (refusing as easy as accepting), optimization on, the privacy page as its policy.
   2. **Front page changes from `new.md` (2026-12-10), planned in the private repo; here, the site build follows.**
   **Decided (user, 2026-12-10): the library is no longer meant for public dev use; it is kept and maintained for
   this site until further notice; `/demo/` goes from the site (the demo stays in the repo for `npm run dev`).**
