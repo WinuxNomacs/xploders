@@ -384,10 +384,12 @@ test("the library demo's old address on the built site sends visitors to the roo
   for (const name of ['demo/main.js', 'demo/bench.html', 'demo/bench.js']) expect(existsSync(`site/${name}`)).toBe(false)
 })
 
-test('the built site carries its custom domain and its ads.txt at the root', async () => {
+test('the built site carries its custom domain, its ads.txt and its app-ads.txt at the root', async () => {
   const { readFile } = await import('node:fs/promises')
   expect((await readFile('site/CNAME', 'utf8')).trim()).toBe('xploders.net')
-  expect((await readFile('site/ads.txt', 'utf8')).trim()).toMatch(/^google\.com, pub-\d{16}, DIRECT, f08c47fec0942fa0$/)
+  for (const file of ['ads.txt', 'app-ads.txt']) {
+    expect((await readFile(`site/${file}`, 'utf8')).trim()).toMatch(/^google\.com, pub-\d{16}, DIRECT, f08c47fec0942fa0$/)
+  }
 })
 
 test("the built site carries the front page's other files at its root, such as its link preview image", async () => {

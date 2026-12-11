@@ -8,6 +8,7 @@
   shows the `ads.txt` status as Authorized (the user, 2026-12-10). The ad slots still wait on the site's approval.
   The European regulations message is published (the user, 2026-12-10): xploders.net, English, Consent, Manage
   options and Do not consent (refusing as easy as accepting), optimization on, the privacy page as its policy.
+  The app's `app-ads.txt` is built beside it with the line AdMob shows (the user, 2026-12-10): same publisher ID.
   2. **Front page changes from `new.md` (2026-12-10), planned in the private repo; here, the site build follows.**
   **Decided (user, 2026-12-10): the library is no longer meant for public dev use; it is kept and maintained for
   this site until further notice; `/demo/` goes from the site (the demo stays in the repo for `npm run dev`).**
